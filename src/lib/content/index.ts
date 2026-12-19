@@ -1,7 +1,7 @@
 import type { ContentSource } from "./types";
 import { localSource } from "./adapters/local";
 
-export type { ContentSource, Page, Project } from "./types";
+export type { ContentSource, Page, Project, Reflection } from "./types";
 
 /**
  * Picks the content source from CONTENT_SOURCE. Defaults to files in the repo.

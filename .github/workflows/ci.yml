@@ -25,7 +25,11 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm run typecheck
+      # A placeholder playlist turns the music player on for the tests; Spotify itself is mocked.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL: https://open.spotify.com/playlist/TESTPLAYLIST0000000000
+          NEXT_PUBLIC_SPOTIFY_PLAYLIST_NAME: Test playlist
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - if: failure()

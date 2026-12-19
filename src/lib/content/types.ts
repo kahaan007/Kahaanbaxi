@@ -25,10 +25,22 @@ export type Project = {
   updatedAt?: string;
 };
 
+/** A short line for the rotating home headline. */
+export type Reflection = {
+  id: string;
+  text: string;
+  /** Where the thought comes from. Not shown on the site. */
+  source?: string;
+  /** Set to false to keep a reflection without showing it. */
+  enabled?: boolean;
+};
+
 export interface ContentSource {
   readonly name: "local" | "wordpress";
   listPages(): Promise<Page[]>;
   getPage(slug: string): Promise<Page | null>;
   listProjects(): Promise<Project[]>;
   getProject(slug: string): Promise<Project | null>;
+  /** Reflections that are switched on, in display order. */
+  listReflections(): Promise<Reflection[]>;
 }

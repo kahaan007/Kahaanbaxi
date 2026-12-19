@@ -1,5 +1,5 @@
 import "server-only";
-import type { ContentSource, Page, Project } from "../types";
+import type { ContentSource, Page, Project, Reflection } from "../types";
 
 /**
  * WordPress REST adapter. Not active: no WordPress site is live for this
@@ -68,5 +68,9 @@ export const wordpressSource: ContentSource = {
   },
   async getProject(): Promise<Project | null> {
     return null;
+  },
+  async listReflections(): Promise<Reflection[]> {
+    // Where reflections live in WordPress is decided in phase 8.
+    return [];
   },
 };
