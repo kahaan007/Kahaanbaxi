@@ -12,6 +12,9 @@ test.describe("home page", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Arrive in the dark." })).toBeVisible();
     const nav = page.getByRole("navigation", { name: "Primary" });
     await expect(nav).toBeVisible();
+    // On phones the links sit behind the menu button.
+    const menuButton = nav.getByRole("button", { name: "Menu" });
+    if (await menuButton.isVisible()) await menuButton.click();
     for (const label of ["Work", "About", "Notes", "Contact"]) {
       await expect(nav.getByRole("link", { name: label })).toBeVisible();
     }
