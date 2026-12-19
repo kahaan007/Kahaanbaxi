@@ -1,0 +1,22 @@
+.input {
+  flex: 1 1 240px;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-body);
+  outline: none;
+  transition: box-shadow var(--duration-fast) ease;
+}
+
+.input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.input:focus {
+  box-shadow: 0 0 0 4px var(--color-focus-field);
+}

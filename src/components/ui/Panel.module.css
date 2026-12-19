@@ -1,0 +1,5 @@
+.panel {
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  padding: var(--space-6);
+}

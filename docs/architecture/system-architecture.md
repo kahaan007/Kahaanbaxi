@@ -1,6 +1,6 @@
 # System architecture
 
-Status: phases 3-5 in review. Last updated 2026-12-19.
+Status: phase 6 in review. Last updated 2026-12-19.
 
 ## Current state (verified 2026-12-19)
 
@@ -53,8 +53,8 @@ GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
 | --- | --- | --- |
 | 1 | Discovery and audit | Done |
 | 2 | Architecture, Next.js foundation, CI | Done (live 2026-12-19) |
-| 3-5 | Claude Code agents, skill registry, Duet workflow | In review |
-| 6 | Design system and information architecture | Planned |
+| 3-5 | Claude Code agents, skill registry, Duet workflow | Done |
+| 6 | Design system (from the coming-soon design) and information architecture | In review |
 | 7-8 | Pages, case studies, integrations (CMS, GA4, contact) | Planned |
 | 9 | QA | Planned |
 | 10 | Production readiness and launch (target 2027-03-01) | Planned |
