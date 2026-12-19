@@ -144,7 +144,8 @@ test.describe("analytics with a measurement ID", () => {
     await ready(page);
     await page.getByLabel("Email address").fill("reader@example.com");
     await page.getByRole("button", { name: "Notify me" }).click();
-    await expect(page.getByRole("alert")).toBeVisible();
+    // Next.js adds its own empty role="alert" route announcer, so match by text.
+    await expect(page.getByRole("alert").filter({ hasText: "didn't go through" })).toBeVisible();
     expect(await events(page, "generate_lead")).toEqual([]);
 
     fail = false;
