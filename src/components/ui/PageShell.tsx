@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { primaryNav } from "@/lib/navigation";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import styles from "./PageShell.module.css";
 
 type Props = {
@@ -18,25 +17,7 @@ export function PageShell({ children, ownerName, showHeader = false, currentPath
     <div className={styles.page}>
       <div aria-hidden="true" className={`${styles.glow} ${styles.glowWarm}`} />
       <div aria-hidden="true" className={`${styles.glow} ${styles.glowCool}`} />
-      {showHeader ? (
-        <header className={styles.header}>
-          <Link href="/" className={styles.brand}>
-            {ownerName}
-          </Link>
-          <nav aria-label="Primary" className={styles.nav}>
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={styles.navLink}
-                aria-current={currentPath === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </header>
-      ) : null}
+      {showHeader ? <SiteHeader ownerName={ownerName} currentPath={currentPath} /> : null}
       <div className={styles.main}>{children}</div>
       <footer className={styles.footer}>
         <span>{ownerName}</span>

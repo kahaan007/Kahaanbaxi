@@ -32,31 +32,6 @@
   background: var(--glow-cool);
 }
 
-.header {
-  position: relative;
-  height: var(--control-height);
-  padding: 0 var(--space-gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-tight);
-}
-
-.brand {
-  color: var(--color-text);
-  font-weight: var(--weight-medium);
-}
-
-.nav {
-  display: flex;
-  gap: var(--space-6);
-}
-
-.navLink[aria-current="page"] {
-  color: var(--color-text);
-}
-
 .main {
   position: relative;
   flex: 1;
@@ -78,19 +53,6 @@
 @keyframes ambient {
   from { opacity: 0.7; transform: scale(1); }
   to { opacity: 1; transform: scale(1.06); }
-}
-
-/* On small screens the links move under the name instead of hiding. */
-@media (max-width: 560px) {
-  .header {
-    height: auto;
-    min-height: var(--control-height);
-    padding-top: var(--space-3);
-    padding-bottom: var(--space-3);
-    flex-wrap: wrap;
-    row-gap: var(--space-3);
-  }
-  .nav { gap: var(--space-5); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,197 @@
+/*
+ * Site header. Wide screens: name left, links right, as before.
+ * At 720px and below the links fold behind a two-bar menu button and open as a
+ * full-screen black panel with the warm glow, in the display type of the house style.
+ * All values come from the tokens in src/app/globals.css.
+ */
+.header {
+  position: relative;
+  z-index: 30; /* above the music player (10) */
+  height: var(--control-height);
+  padding: 0 var(--space-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-tight);
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link[aria-current="page"] {
+  color: var(--color-text);
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* Open: the header stays pinned to the top so the close button is always in reach. */
+  .header[data-open="true"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .toggle {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px; /* the icon lines up with the gutter; the tap area stays 44px */
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bars {
+    position: relative;
+    width: 20px;
+    height: 8px;
+  }
+
+  .bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      top var(--duration-fast) var(--ease-out);
+  }
+
+  .bar:first-child { top: 0; }
+  .bar:last-child { top: calc(100% - 1.5px); }
+
+  /* The two bars cross into a close mark. */
+  .header[data-open="true"] .bar:first-child {
+    top: calc(50% - 0.75px);
+    transform: rotate(45deg);
+  }
+  .header[data-open="true"] .bar:last-child {
+    top: calc(50% - 0.75px);
+    transform: rotate(-45deg);
+  }
+
+  /* The panel: hidden and out of the tab order until opened. */
+  .list {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-24) var(--space-gutter) calc(var(--space-24) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--color-bg);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      visibility 0s linear var(--duration-fast);
+  }
+
+  /* The warm glow from the page, rising from the bottom of the panel. */
+  .list::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -45%;
+    width: 1100px;
+    height: 700px;
+    margin-left: -550px;
+    background: var(--glow-warm);
+    pointer-events: none;
+  }
+
+  .header[data-open="true"] .list {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      visibility 0s;
+  }
+
+  .item {
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .header[data-open="true"] .item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--index) * var(--stagger) * 0.6);
+  }
+
+  .link {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    font-size: var(--text-display-page);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-muted);
+  }
+
+  .link:hover,
+  .link[aria-current="page"] {
+    color: var(--color-text);
+  }
+
+  .link[aria-current="page"]::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: var(--space-3);
+    border-radius: 50%;
+    background: var(--color-accent);
+    vertical-align: middle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .item,
+  .header[data-open="true"] .item {
+    transform: none;
+    transition: none;
+  }
+  .list,
+  .header[data-open="true"] .list {
+    transition: none;
+  }
+}
