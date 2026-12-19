@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Button, Caption, TextField } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { LAUNCH_LIST_FORM, submitLaunchList } from "./submitLaunchList";
 import styles from "./LaunchListForm.module.css";
 
@@ -21,13 +22,15 @@ export function LaunchListForm({ caption = "One email when there's news. Nothing
     try {
       await submitLaunchList(event.currentTarget);
       setStatus("joined");
+      // Only that it happened: the email address never goes to analytics.
+      trackEvent("generate_lead", { form_name: "launch_list" });
     } catch {
       setStatus("error");
     }
   }
 
   return (
-    <div className={[styles.signup, className].filter(Boolean).join(" ")} style={style}>
+    <div className={[styles.signup, className].filter(Boolean).join(" ")} style={style} data-analytics-section="launch_list">
       {status === "joined" ? (
         <div role="status" className={styles.joined}>
           You are on the list.

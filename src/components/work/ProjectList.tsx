@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { analyticsAttrs } from "@/lib/analytics";
 import type { Project } from "@/lib/content";
 import styles from "./ProjectList.module.css";
 
@@ -14,7 +15,11 @@ export function ProjectList({ projects, className, style }: Props) {
     <ul className={[styles.list, className].filter(Boolean).join(" ")} style={style}>
       {projects.map((project) => (
         <li key={project.slug}>
-          <Link href={`/work/${project.slug}`} className={styles.item}>
+          <Link
+            href={`/work/${project.slug}`}
+            className={styles.item}
+            {...analyticsAttrs("project_click", { project_slug: project.slug, project_title: project.title })}
+          >
             <span className={styles.meta}>{[project.client, project.year].filter(Boolean).join(" · ")}</span>
             <span className={styles.title}>{project.title}</span>
             <span className={styles.summary}>{project.summary}</span>

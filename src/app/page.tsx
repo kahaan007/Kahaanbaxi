@@ -2,6 +2,7 @@ import Link from "next/link";
 import { RotatingHeadline } from "@/components/reflections/RotatingHeadline";
 import { ButtonLink, Kicker, Lede, PageShell, Title, reveal } from "@/components/ui";
 import { ProjectList } from "@/components/work/ProjectList";
+import { analyticsAttrs } from "@/lib/analytics";
 import { getContentSource } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import styles from "./home.module.css";
@@ -15,7 +16,7 @@ export default async function HomePage() {
   return (
     <PageShell ownerName={siteConfig.name} showHeader currentPath="/">
       <main id="main" className={styles.main}>
-        <section className={styles.hero} aria-label="Introduction">
+        <section className={styles.hero} aria-label="Introduction" data-analytics-section="home_introduction">
           <Kicker className={r[0].className} style={r[0].style}>
             UX researcher and designer.
           </Kicker>
@@ -25,14 +26,22 @@ export default async function HomePage() {
             New Delhi.
           </Lede>
           <div className={`${styles.actions} ${r[3].className}`} style={r[3].style}>
-            <ButtonLink href="/work">See the work</ButtonLink>
-            <Link href="/about" className={styles.secondary}>
+            <ButtonLink href="/work" {...analyticsAttrs("cta_click", { button_name: "See the work", cta_location: "home_hero" })}>
+              See the work
+            </ButtonLink>
+            <Link
+              href="/about"
+              className={styles.secondary}
+              {...analyticsAttrs("cta_click", { button_name: "About me", cta_location: "home_hero" })}
+            >
               About me
             </Link>
           </div>
         </section>
 
-        <section className={`${styles.work} ${r[4].className}`} style={r[4].style} aria-labelledby="selected-work">
+        <section className={`${styles.work} ${r[4].className}`} style={r[4].style} aria-labelledby="selected-work"
+          data-analytics-section="home_selected_work"
+        >
           <Title id="selected-work" className={styles.workTitle}>
             Selected work
           </Title>

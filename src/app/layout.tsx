@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { measurementIdFrom, shouldLoadAnalytics } from "@/lib/analytics";
 import { ListeningPlayer } from "@/components/listening/ListeningPlayer";
 import { listening, playlistIdFrom } from "@/content/listening";
 import { siteConfig } from "@/lib/site";
@@ -36,6 +38,8 @@ export const viewport: Viewport = {
 
 // The player sits in the root layout so it survives navigation between pages.
 const playlistId = playlistIdFrom(listening.playlistUrl);
+// Analytics stays off unless a GA4 measurement ID is set (docs/analytics/ga4.md).
+const gaId = measurementIdFrom(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -43,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {children}
         {playlistId ? <ListeningPlayer playlistId={playlistId} playlistName={listening.playlistName} /> : null}
+        {shouldLoadAnalytics(gaId) ? <GoogleAnalytics id={gaId} /> : null}
       </body>
     </html>
   );

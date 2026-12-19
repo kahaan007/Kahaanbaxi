@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TrackOnView } from "@/components/analytics/TrackOnView";
 import { SitePage } from "@/components/site/SitePage";
 import { Display, Kicker, Lede, Prose, reveal } from "@/components/ui";
+import { analyticsAttrs } from "@/lib/analytics";
 import { getContentSource } from "@/lib/content";
 import styles from "./project.module.css";
 
@@ -45,7 +47,8 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <SitePage currentPath="/work">
-      <article>
+      <TrackOnView name="project_view" params={{ project_slug: project.slug, project_title: project.title }} />
+      <article data-analytics-section="case_study">
         <Kicker className={r[0].className} style={r[0].style}>
           <Link href="/work" className={styles.back}>
             Work
@@ -70,7 +73,11 @@ export default async function ProjectPage({ params }: Props) {
       {next && next.slug !== project.slug ? (
         <nav aria-label="Next case study" className={styles.next}>
           <span className={styles.nextLabel}>Next</span>
-          <Link href={`/work/${next.slug}`} className={styles.nextLink}>
+          <Link
+            href={`/work/${next.slug}`}
+            className={styles.nextLink}
+            {...analyticsAttrs("project_click", { project_slug: next.slug, project_title: next.title })}
+          >
             {next.title}
           </Link>
         </nav>

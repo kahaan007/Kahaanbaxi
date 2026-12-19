@@ -38,3 +38,26 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # Builds with a placeholder GA4 ID and runs the analytics tests against a stand-in for
+  # gtag.js. The main job above builds without an ID, so analytics stays off there.
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: G-TEST000000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/analytics.spec.ts
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-analytics
+          path: playwright-report
+          retention-days: 7
