@@ -53,8 +53,7 @@ test.describe("design system reference page", () => {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
     }
     await expect(page.getByRole("heading", { level: 2, name: /^Type/ })).toBeVisible();
-    // Hidden below 560px, so count it in the DOM rather than by visibility.
-    await expect(page.locator('nav[aria-label="Primary"]')).toHaveCount(1);
+    await expect(page.locator('nav[aria-label="Primary"]')).toBeVisible();
   });
 
   test("has no automatically detectable WCAG A/AA violations", async ({ page }) => {

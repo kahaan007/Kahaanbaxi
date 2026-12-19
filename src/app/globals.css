@@ -29,6 +29,7 @@
   --weight-semibold: 600;
 
   --text-display: clamp(44px, 8.6vw, 120px);
+  --text-display-page: clamp(40px, 6.4vw, 80px);
   --text-numeral: clamp(36px, 5vw, 56px);
   --text-kicker: clamp(17px, 1.6vw, 21px);
   --text-lede: clamp(17px, 1.7vw, 21px);
@@ -41,6 +42,7 @@
   --leading-display: 1.04;
   --leading-numeral: 1.05;
   --leading-lede: 1.38;
+  --leading-body: 1.6;
   --tracking-display: -0.04em;
   --tracking-numeral: -0.03em;
   --tracking-tight: -0.01em;
@@ -59,6 +61,7 @@
   --space-24: 96px;
   --space-gutter: clamp(20px, 4vw, 48px);
   --measure-lede: 520px;
+  --measure-prose: 680px;
   --measure-form: 460px;
 
   /* Shape and size */

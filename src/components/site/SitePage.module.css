@@ -1,0 +1,12 @@
+.main {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-gutter) var(--space-24);
+}
+
+/* Page headings run smaller than the coming-soon display, so long titles fit. */
+.main :global(h1) {
+  font-size: var(--text-display-page);
+}

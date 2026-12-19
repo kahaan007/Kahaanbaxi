@@ -80,8 +80,17 @@
   to { opacity: 1; transform: scale(1.06); }
 }
 
+/* On small screens the links move under the name instead of hiding. */
 @media (max-width: 560px) {
-  .nav { display: none; }
+  .header {
+    height: auto;
+    min-height: var(--control-height);
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    flex-wrap: wrap;
+    row-gap: var(--space-3);
+  }
+  .nav { gap: var(--space-5); }
 }
 
 @media (prefers-reduced-motion: reduce) {
