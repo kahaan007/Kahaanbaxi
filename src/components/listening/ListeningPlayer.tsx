@@ -117,7 +117,9 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
         hostRef.current?.replaceChildren();
         setStatus("error");
       }, 20_000);
-      api.createController(target, { uri: `spotify:playlist:${playlistId}`, width: "100%", height: 80 }, (controller) => {
+      // theme=0 asks for Spotify's dark player instead of one tinted by the cover art.
+      const embedUrl = `https://open.spotify.com/playlist/${playlistId}?theme=0`;
+      api.createController(target, { url: embedUrl, width: "100%", height: 80 }, (controller) => {
         controllerRef.current = controller;
         controller.addListener("ready", () => {
           ready = true;

@@ -12,6 +12,14 @@
   font-size: var(--text-label);
 }
 
+/* Open: one dark surface around the title row and Spotify's player, so nothing sits on top of page text. */
+.player[data-open="true"] {
+  padding: var(--space-3);
+  border-radius: calc(var(--radius-field) + var(--space-3));
+  background: var(--color-surface);
+  gap: 0;
+}
+
 .panel {
   width: 100%;
 }
