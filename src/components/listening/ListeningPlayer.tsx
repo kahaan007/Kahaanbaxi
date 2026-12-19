@@ -66,7 +66,7 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
   // Make room at the bottom of the page so the player never covers content.
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.player = status === "ready" && !minimised ? "open" : "pill";
+    root.dataset.player = (status === "loading" || status === "ready") && !minimised ? "open" : "pill";
     return () => {
       delete root.dataset.player;
     };
@@ -108,9 +108,20 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
       if (!host) throw new Error("player host missing");
       const target = document.createElement("div");
       host.replaceChildren(target);
+      // If the Embed never says it's ready, give up gracefully and offer the link instead.
+      let ready = false;
+      const giveUp = window.setTimeout(() => {
+        if (ready) return;
+        controllerRef.current?.destroy();
+        controllerRef.current = null;
+        hostRef.current?.replaceChildren();
+        setStatus("error");
+      }, 20_000);
       api.createController(target, { uri: `spotify:playlist:${playlistId}`, width: "100%", height: 80 }, (controller) => {
         controllerRef.current = controller;
         controller.addListener("ready", () => {
+          ready = true;
+          window.clearTimeout(giveUp);
           setStatus("ready");
           controller.play();
         });
@@ -136,7 +147,8 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
   }, []);
 
   const label = title ?? playlistName;
-  const showPanel = status === "ready" && !minimised;
+  // The Embed has to be on screen while it loads, or Spotify never finishes setting it up.
+  const showPanel = (status === "loading" || status === "ready") && !minimised;
 
   return (
     <aside className={styles.player} aria-label="Music player" data-status={status} data-open={showPanel}>

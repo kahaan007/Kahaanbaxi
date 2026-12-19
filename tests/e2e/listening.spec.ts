@@ -22,7 +22,10 @@ const FAKE_API = `
         destroy() { frame.remove(); },
       };
       cb(controller);
-      setTimeout(() => emit("ready", {}), 10);
+      // Like Spotify's own Embed, only finish setting up if the frame is actually on screen.
+      setTimeout(() => {
+        if (frame.checkVisibility({ visibilityProperty: true }) && frame.offsetWidth > 100) emit("ready", {});
+      }, 50);
     },
   };
   window.onSpotifyIframeApiReady(api);
