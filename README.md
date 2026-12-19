@@ -1,32 +1,43 @@
-# Coming soon hero: design reference
+# kahaanbaxi.com
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
+Personal site of Kahaan Baxi. Next.js (App Router) + TypeScript, deployed on Netlify from this repo.
 
-## Contents
+Today the site is a coming-soon page. The full site is built in phases; see
+[docs/architecture/system-architecture.md](docs/architecture/system-architecture.md).
 
-- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `support.js`, `vendor/` — what the page needs to run in a browser; not part
-  of the design.
+## Run it
 
-## Google Fonts
+Needs Node 22 (see `.nvmrc`).
 
-Packed under `vendor/google-fonts/`, with their licenses in `LICENSES.txt` there: Inter.
+```sh
+npm install
+npm run dev        # http://localhost:3000
+```
 
-## Viewing
+## Checks
 
-Extract the .zip, then double-click `Main.dc.html`. What it links on the web
-loads only while online. Files ending in .jsx need a compiler from the web, so
-parts of the page built from them work only while online.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npx playwright install chromium   # once
+npm run test:e2e                  # runs against the production build
+```
 
-Opened that way, the page shows the design as it was exported. If part of it
-stays blank, it may load module scripts, a script over 2 MB, or files of its
-own. To see those, or your own edits to these files, open it through a local
-web server: for example, run `python3 -I -m http.server --bind localhost` in
-this folder, open http://localhost:8000 and click `Main.dc.html`.
+CI runs all of these on every pull request (`.github/workflows/ci.yml`).
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/app/` | Routes, layout, metadata, robots and sitemap |
+| `src/components/` | UI components |
+| `src/lib/content/` | Content contract and adapters (repo files now, WordPress later) |
+| `tests/e2e/` | Playwright tests, including an axe accessibility check |
+| `docs/` | Architecture, decisions, operations, design reference |
+| `netlify.toml` | Build settings, www redirect, security headers |
+
+## Deploys
+
+Pull requests get a Netlify deploy preview (when the Netlify site is linked to this repo).
+Merging to `main` deploys production, so merges to `main` need the owner's approval.
