@@ -117,6 +117,7 @@
     justify-content: center;
     gap: var(--space-3);
     padding: var(--space-24) var(--space-gutter) calc(var(--space-24) + env(safe-area-inset-bottom));
+    overflow-x: hidden; /* the wide glow must not make the panel scroll sideways */
     overflow-y: auto;
     background: var(--color-bg);
     visibility: hidden;

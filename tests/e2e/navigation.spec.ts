@@ -33,6 +33,12 @@ test.describe("primary navigation", () => {
       await expect(button).toHaveAttribute("aria-expanded", "true");
       for (const label of labels) await expect(nav.getByRole("link", { name: label })).toBeVisible();
       await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
+      // The open panel never scrolls sideways.
+      const sideways = await page.evaluate(() => {
+        const list = document.querySelector('nav[aria-label="Primary"] ul');
+        return list ? list.scrollWidth - list.clientWidth : 0;
+      });
+      expect(sideways).toBeLessThanOrEqual(0);
 
       await page.keyboard.press("Escape");
       await expect(button).toHaveAttribute("aria-expanded", "false");
