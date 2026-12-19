@@ -1,6 +1,6 @@
 # System architecture
 
-Status: phase 2 foundation. Last updated 2026-12-19.
+Status: phases 3-5 in review. Last updated 2026-12-19.
 
 ## Current state (verified 2026-12-19)
 
@@ -42,7 +42,7 @@ GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
 ## Open decisions (owner)
 
 1. **CMS:** stay with repo content, use an existing WordPress.com site, or self-host WordPress at `cms.kahaanbaxi.com`.
-2. **Netlify Forms detection:** the signup form posts to Netlify Forms (form `launch-list`, declared in `public/__forms.html`). Form detection must be on for the site (Netlify → Forms) or submissions are dropped.
+2. **Netlify Forms detection (owner confirmed on 2026-12-19):** the signup form posts to Netlify Forms (form `launch-list`, declared in `public/__forms.html`). Form detection must be on for the site (Netlify → Forms) or submissions are dropped.
 3. **Launch date:** the countdown targets 2027-03-01 IST (`src/lib/site.ts`). Confirm or change.
 4. **www record:** add a `www` CNAME to the Netlify site at WordPress.com DNS (needs the Netlify site name and approval).
 5. **Branch protection on `main`:** require CI to pass before merge (repository setting, owner's approval).
@@ -52,8 +52,8 @@ GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1 | Discovery and audit | Done |
-| 2 | Architecture, Next.js foundation, CI | This branch |
-| 3-5 | Claude Code agents, skill registry, Duet workflow | Next |
+| 2 | Architecture, Next.js foundation, CI | Done (live 2026-12-19) |
+| 3-5 | Claude Code agents, skill registry, Duet workflow | In review |
 | 6 | Design system and information architecture | Planned |
 | 7-8 | Pages, case studies, integrations (CMS, GA4, contact) | Planned |
 | 9 | QA | Planned |
