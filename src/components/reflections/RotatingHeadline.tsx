@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { analyticsAttrs } from "@/lib/analytics";
 import styles from "./RotatingHeadline.module.css";
 
 type Props = {
@@ -69,6 +70,7 @@ export function RotatingHeadline({ lines, interval = 10_000, className, style }:
           className={styles.toggle}
           aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
+          {...analyticsAttrs("interactive_engagement", { component: "reflections", action: paused ? "play" : "pause" })}
           onFocus={() => setHeld(true)}
           onBlur={() => setHeld(false)}
         >

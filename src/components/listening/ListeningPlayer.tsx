@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { analyticsAttrs } from "@/lib/analytics";
 import { loadSpotifyApi, trackIdFrom, type EmbedController } from "./spotify";
 import styles from "./ListeningPlayer.module.css";
 
@@ -174,7 +175,12 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
             <button type="button" className={styles.textButton} onClick={() => setMinimised(true)}>
               Minimise
             </button>
-            <button type="button" className={styles.textButton} onClick={stop}>
+            <button
+              type="button"
+              className={styles.textButton}
+              onClick={stop}
+              {...analyticsAttrs("interactive_engagement", { component: "music_player", action: "stop" })}
+            >
               Stop
             </button>
           </div>
@@ -199,6 +205,10 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
                 className={styles.play}
                 onClick={start}
                 disabled={status === "loading"}
+                {...analyticsAttrs("interactive_engagement", {
+                  component: "music_player",
+                  action: status === "ready" ? (paused ? "play" : "pause") : resumable ? "resume" : "start",
+                })}
                 aria-label={
                   status === "ready" ? (paused ? `Play ${label}` : `Pause ${label}`) : resumable ? "Resume listening" : "Listen while you browse"
                 }

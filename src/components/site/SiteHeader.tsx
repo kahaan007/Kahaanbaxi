@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { analyticsAttrs } from "@/lib/analytics";
 import { primaryNav } from "@/lib/navigation";
 import styles from "./SiteHeader.module.css";
 
@@ -85,7 +86,12 @@ export function SiteHeader({ ownerName, currentPath }: Props) {
     // so the page behind the menu doesn't jump.
     <div className={styles.slot}>
       <header ref={headerRef} className={styles.header} data-open={open ? "true" : undefined}>
-        <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          className={styles.brand}
+          onClick={() => setOpen(false)}
+          {...analyticsAttrs("navigation_click", { link_text: ownerName, nav_location: "header_brand" })}
+        >
           {ownerName}
         </Link>
         <nav aria-label="Primary" className={styles.nav}>
@@ -111,6 +117,7 @@ export function SiteHeader({ ownerName, currentPath }: Props) {
                   className={styles.link}
                   aria-current={currentPath === item.href ? "page" : undefined}
                   onClick={() => setOpen(false)}
+                  {...analyticsAttrs("navigation_click", { link_text: item.label, nav_location: "header" })}
                 >
                   {item.label}
                 </Link>
