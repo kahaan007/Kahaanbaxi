@@ -81,40 +81,44 @@ export function SiteHeader({ ownerName, currentPath }: Props) {
   }, [open, close]);
 
   return (
-    <header ref={headerRef} className={styles.header} data-open={open ? "true" : undefined}>
-      <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
-        {ownerName}
-      </Link>
-      <nav aria-label="Primary" className={styles.nav}>
-        <button
-          ref={toggleRef}
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="visually-hidden">Menu</span>
-          <span aria-hidden="true" className={styles.bars}>
-            <span className={styles.bar} />
-            <span className={styles.bar} />
-          </span>
-        </button>
-        <ul id={menuId} className={styles.list}>
-          {primaryNav.map((item, index) => (
-            <li key={item.href} className={styles.item} style={{ "--index": index } as React.CSSProperties}>
-              <Link
-                href={item.href}
-                className={styles.link}
-                aria-current={currentPath === item.href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+    // The slot keeps the header's 48px in the page when the open header pins to the top,
+    // so the page behind the menu doesn't jump.
+    <div className={styles.slot}>
+      <header ref={headerRef} className={styles.header} data-open={open ? "true" : undefined}>
+        <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
+          {ownerName}
+        </Link>
+        <nav aria-label="Primary" className={styles.nav}>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="visually-hidden">Menu</span>
+            <span aria-hidden="true" className={styles.bars}>
+              <span className={styles.bar} />
+              <span className={styles.bar} />
+            </span>
+          </button>
+          <ul id={menuId} className={styles.list}>
+            {primaryNav.map((item, index) => (
+              <li key={item.href} className={styles.item} style={{ "--index": index } as React.CSSProperties}>
+                <Link
+                  href={item.href}
+                  className={styles.link}
+                  aria-current={currentPath === item.href ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+    </div>
   );
 }

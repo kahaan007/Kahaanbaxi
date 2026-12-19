@@ -4,6 +4,12 @@
  * full-screen black panel with the warm glow, in the display type of the house style.
  * All values come from the tokens in src/app/globals.css.
  */
+.slot {
+  position: relative;
+  z-index: 30; /* above the music player (10) */
+  height: var(--control-height);
+}
+
 .header {
   position: relative;
   z-index: 30; /* above the music player (10) */
