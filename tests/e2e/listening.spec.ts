@@ -106,24 +106,39 @@ test.describe("music player", () => {
     await expect(page.getByRole("link", { name: /Open the playlist/ })).toBeVisible();
   });
 
-  test("on phones it folds into a slim control on the left, clear of the corner badge", async ({ page }, testInfo) => {
+  test("on phones it folds into a full-width glass bar along the bottom", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "phone layout only");
     await mockSpotify(page);
     await page.goto("/");
     const player = page.getByRole("complementary", { name: "Music player" });
     await expect(player.getByText("Listen", { exact: true })).toBeVisible();
+    const viewport = page.viewportSize() ?? { width: 0, height: 0 };
+    const idle = await player.boundingBox();
+    expect(idle?.width).toBeGreaterThanOrEqual(viewport.width - 40);
+    expect((idle?.y ?? 0) + (idle?.height ?? 0)).toBeGreaterThanOrEqual(viewport.height - 24);
     await page.getByRole("button", { name: "Listen while you browse" }).click();
 
-    // Once the music starts, Spotify's player folds away and only the control is left.
+    // Once the music starts, Spotify's player folds away and only the bar is left.
     await expect(player.getByText("Test Track")).toBeVisible();
     await expect(player.getByText("Listening to")).toBeHidden();
     const box = await player.boundingBox();
-    const width = page.viewportSize()?.width ?? 0;
-    expect(box?.height).toBeLessThanOrEqual(40);
-    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width * 0.6);
+    expect(box?.height).toBeLessThanOrEqual(56);
+    expect(box?.width).toBeGreaterThanOrEqual(viewport.width - 40);
+    const noSideways = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(noSideways).toBe(true);
 
     // A tap on the track opens it again.
     await player.getByRole("button", { name: /Test Track.*show player/ }).click();
     await expect(player.getByText("Listening to")).toBeVisible();
+  });
+
+  test("on phones the bar keeps its right end clear for Netlify's badge", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "phone layout only");
+    await page.goto("/");
+    // Stand-in for the badge frame Netlify adds to the live site.
+    await page.evaluate(() => document.body.appendChild(document.createElement("iframe")));
+    const play = page.getByRole("button", { name: "Listen while you browse" });
+    const clearance = await play.evaluate((button) => parseFloat(getComputedStyle(button.parentElement as HTMLElement).paddingRight));
+    expect(clearance).toBeGreaterThanOrEqual(200);
   });
 });
