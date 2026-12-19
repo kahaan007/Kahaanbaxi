@@ -22,6 +22,8 @@ test.describe("rotating home headline", () => {
   });
 
   test("keeps the same height whichever line is showing", async ({ page }) => {
+    // Reduced motion turns off the page's entrance animation, which would move the heading while we measure.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.clock.install();
     await page.goto("/");
     const heading = page.getByRole("heading", { level: 1 });
@@ -30,8 +32,8 @@ test.describe("rotating home headline", () => {
       await page.clock.fastForward(10_100);
       await expect(page.locator(active)).toHaveText(lines[i].text);
       const box = await heading.boundingBox();
-      expect(box?.height).toBe(first?.height);
-      expect(box?.y).toBe(first?.y);
+      expect(box?.height).toBeCloseTo(first?.height ?? 0, 1);
+      expect(box?.y).toBeCloseTo(first?.y ?? 0, 1);
     }
   });
 

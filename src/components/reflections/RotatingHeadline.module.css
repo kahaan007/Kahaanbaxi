@@ -63,6 +63,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .line,
+  .line[data-state="idle"],
   .line[data-state="active"] {
     filter: none;
     transition: opacity 0.3s linear;
