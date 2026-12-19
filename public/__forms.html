@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Forms</title><meta name="robots" content="noindex"></head>
+<body>
+<!--
+  Netlify Forms reads this static file at deploy time to register the form.
+  The React form in src/components/coming-soon posts to this path.
+  Keep the field names here in sync with the component.
+-->
+<form name="launch-list" data-netlify="true" netlify-honeypot="company" hidden>
+  <input type="hidden" name="form-name" value="launch-list">
+  <input name="company">
+  <input type="email" name="email">
+</form>
+</body>
+</html>

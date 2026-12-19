@@ -7,6 +7,7 @@ Status: phase 2 foundation. Last updated 2026-12-19.
 - Domain registered at Automattic (WordPress.com); DNS hosted on WordPress.com nameservers.
 - Apex `kahaanbaxi.com` points to Netlify. `www` has no DNS record yet.
 - The live site is a single static coming-soon page. No CMS, analytics or forms backend.
+- This branch connects the coming-soon signup form to Netlify Forms (decided 2026-12-19).
 - No WordPress site is reachable for this domain.
 
 See [initial-audit.md](initial-audit.md) for the phase 1 findings.
@@ -24,6 +25,8 @@ Netlify  ──  Next.js (App Router, server components, ISR)
                ├─ local adapter      ← files in this repo (default)
                └─ wordpress adapter  ← WordPress REST API (inactive until chosen)
 
+Signup form ──POST /__forms.html──▶ Netlify Forms ("launch-list")
+
 GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
         → Netlify deploy preview → owner approves → merge → production.
 ```
@@ -39,7 +42,7 @@ GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
 ## Open decisions (owner)
 
 1. **CMS:** stay with repo content, use an existing WordPress.com site, or self-host WordPress at `cms.kahaanbaxi.com`.
-2. **Signup form:** the coming-soon form stores nothing (as in the original mockup). Wire it to a real list or remove it before the next production deploy.
+2. **Netlify Forms detection:** the signup form posts to Netlify Forms (form `launch-list`, declared in `public/__forms.html`). Form detection must be on for the site (Netlify → Forms) or submissions are dropped.
 3. **Launch date:** the countdown targets 2027-03-01 IST (`src/lib/site.ts`). Confirm or change.
 4. **www record:** add a `www` CNAME to the Netlify site at WordPress.com DNS (needs the Netlify site name and approval).
 5. **Branch protection on `main`:** require CI to pass before merge (repository setting, owner's approval).

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { countdownUnits } from "./countdown";
+import { LAUNCH_LIST_FORM, submitLaunchList } from "./submitLaunchList";
 import { useNow } from "./useNow";
 import styles from "./ComingSoon.module.css";
 
@@ -12,15 +13,19 @@ type Props = {
 
 export function ComingSoon({ launchAt, ownerName }: Props) {
   const now = useNow();
-  const [joined, setJoined] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "joined" | "error">("idle");
   const units = countdownUnits(launchAt, now);
 
-  // NOTE: matches the reference mockup, which stores nothing. Before this
-  // ships to production, either wire it to a real list or remove the form.
-  // Tracked in docs/architecture/system-architecture.md, "Open decisions".
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  // Signups go to Netlify Forms (form "launch-list", see public/__forms.html).
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setJoined(true);
+    setStatus("sending");
+    try {
+      await submitLaunchList(event.currentTarget);
+      setStatus("joined");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -36,13 +41,18 @@ export function ComingSoon({ launchAt, ownerName }: Props) {
         </p>
 
         <div className={`${styles.signup} ${styles.up} ${styles.d3}`}>
-          {joined ? (
+          {status === "joined" ? (
             <div role="status" className={styles.joined}>
               You are on the list.
             </div>
           ) : (
             <>
-              <form className={styles.form} onSubmit={handleSubmit}>
+              <form name={LAUNCH_LIST_FORM} className={styles.form} onSubmit={handleSubmit}>
+                <input type="hidden" name="form-name" value={LAUNCH_LIST_FORM} />
+                <div className="visually-hidden" aria-hidden="true">
+                  <label htmlFor="company">Leave this empty</label>
+                  <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+                </div>
                 <label htmlFor="email" className="visually-hidden">
                   Email address
                 </label>
@@ -55,11 +65,17 @@ export function ComingSoon({ launchAt, ownerName }: Props) {
                   placeholder="Email address"
                   className={styles.input}
                 />
-                <button type="submit" className={styles.button}>
-                  Notify me
+                <button type="submit" className={styles.button} disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Notify me"}
                 </button>
               </form>
-              <p className={styles.note}>One email, on launch day. Nothing else.</p>
+              {status === "error" ? (
+                <p role="alert" className={styles.error}>
+                  That didn&apos;t go through. Please try again.
+                </p>
+              ) : (
+                <p className={styles.note}>One email, on launch day. Nothing else.</p>
+              )}
             </>
           )}
         </div>

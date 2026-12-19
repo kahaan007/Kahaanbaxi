@@ -137,6 +137,17 @@
   color: var(--color-text-subtle);
 }
 
+.button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-accent);
+}
+
 .joined {
   height: 48px;
   display: flex;
