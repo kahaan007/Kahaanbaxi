@@ -40,13 +40,3 @@
 .workTitle {
   margin-bottom: var(--space-5);
 }
-
-/* Phones: less empty space above the hero, so the headline sits in the first screen. */
-@media (max-width: 560px) {
-  .main {
-    padding-top: var(--space-16);
-  }
-  .work {
-    margin-top: var(--space-16);
-  }
-}

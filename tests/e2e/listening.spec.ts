@@ -70,10 +70,17 @@ test.describe("music player", () => {
     await expect(player.getByRole("button", { name: "Pause Test Track" })).toBeVisible();
 
     // Client-side navigation keeps the same player and the same Embed.
-    await page.getByRole("link", { name: "About" }).first().click();
+    // On phones the header links sit behind the menu button.
+    const goTo = async (label: string) => {
+      const nav = page.getByRole("navigation", { name: "Primary" });
+      const menu = nav.getByRole("button", { name: "Menu" });
+      if (await menu.isVisible()) await menu.click();
+      await nav.getByRole("link", { name: label }).click();
+    };
+    await goTo("About");
     await expect(page).toHaveURL(/\/about$/);
     await expect(player.getByText("Test Track")).toBeVisible();
-    await page.getByRole("link", { name: "Work" }).first().click();
+    await goTo("Work");
     await expect(page).toHaveURL(/\/work$/);
     expect(await page.evaluate(() => (window as unknown as { __created: number }).__created)).toBe(1);
 
