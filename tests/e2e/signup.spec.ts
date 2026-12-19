@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 // Netlify Forms only exists on Netlify, so these tests stand in for it by
 // intercepting the POST to /__forms.html and checking what the page sends.
-test.describe("launch list signup", () => {
+test.describe("launch list signup on Contact", () => {
   test("posts the email to Netlify Forms and confirms", async ({ page }) => {
     const posts: URLSearchParams[] = [];
     await page.route("**/__forms.html", async (route) => {
@@ -11,7 +11,7 @@ test.describe("launch list signup", () => {
       await route.fulfill({ status: 200, body: "" });
     });
 
-    await page.goto("/");
+    await page.goto("/contact");
     await page.getByLabel("Email address").fill("reader@example.com");
     await page.getByRole("button", { name: "Notify me" }).click();
 
@@ -27,7 +27,7 @@ test.describe("launch list signup", () => {
       route.request().method() === "POST" ? route.fulfill({ status: 500, body: "" }) : route.continue(),
     );
 
-    await page.goto("/");
+    await page.goto("/contact");
     await page.getByLabel("Email address").fill("reader@example.com");
     await page.getByRole("button", { name: "Notify me" }).click();
 

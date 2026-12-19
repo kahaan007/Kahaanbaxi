@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("home page", () => {
-  test("renders the coming-soon page", async ({ page }) => {
+  test("is the real home page: reflections, navigation and the case studies", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
 
@@ -10,14 +10,27 @@ test.describe("home page", () => {
 
     await expect(page).toHaveTitle("Kahaan Baxi");
     await expect(page.getByRole("heading", { level: 1, name: "Arrive in the dark." })).toBeVisible();
-    await expect(page.getByLabel("Email address")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Notify me" })).toBeVisible();
-    for (const label of ["Days", "Hours", "Minutes"]) {
-      await expect(page.getByText(label, { exact: true })).toBeVisible();
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav).toBeVisible();
+    for (const label of ["Work", "About", "Notes", "Contact"]) {
+      await expect(nav.getByRole("link", { name: label })).toBeVisible();
     }
-    // The countdown fills in on the client after hydration.
-    await expect(page.getByText("--")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2, name: "Selected work" })).toBeVisible();
+    await expect(page.locator('main a[href^="/work/"]')).toHaveCount(4);
+
+    // The coming-soon pieces are gone.
+    await expect(page.getByText("Coming soon.")).toHaveCount(0);
+    await expect(page.getByLabel("Time until launch")).toHaveCount(0);
+    await expect(page.getByLabel("Email address")).toHaveCount(0);
     expect(errors).toEqual([]);
+  });
+
+  test("See the work goes to the work page without a reload", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
+    await page.getByRole("link", { name: "See the work" }).click();
+    await expect(page).toHaveURL(/\/work$/);
+    expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
   });
 
   test("has no automatically detectable WCAG A/AA violations", async ({ page }) => {

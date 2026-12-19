@@ -5,7 +5,7 @@ Proposed 2026-12-19; routes built in phase 7. Defined in code in `src/lib/naviga
 ## Sitemap
 | Route | Page | Purpose |
 | --- | --- | --- |
-| `/` | Home | Who Kahaan is, what he does, selected work, way to get in touch. Today: the coming-soon page |
+| `/` | Home | Rotating reflections, a line on what Kahaan does, links to Work and About, selected work |
 | `/work` | Work | Index of case studies |
 | `/work/[project]` | Case study | One project: problem, process, outcome |
 | `/about` | About | Practice, teaching, background |
@@ -16,7 +16,7 @@ Proposed 2026-12-19; routes built in phase 7. Defined in code in `src/lib/naviga
 ## Primary navigation
 Work · About · Notes · Contact, in the 48px header from `PageShell`, with the name linking home.
 The current page's link uses `aria-current="page"` and full-strength text.
-Below 560px the links wrap onto a second row under the name. The coming-soon home shows no header.
+Below 560px the links wrap onto a second row under the name. Every page, home included, shows the header.
 
 ## URLs
 Lower case, hyphenated, no dates. Case study slugs are project names, not client codes.
@@ -27,5 +27,4 @@ Notes and Contact are `noindex` and left out of the sitemap until they have cont
 
 ## Open questions for the owner
 - Which contact address or profiles go on Contact.
-- Whether the home page links to the new pages before launch.
 - Whether Notes launches on day one.

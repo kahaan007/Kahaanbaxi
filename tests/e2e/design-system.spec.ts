@@ -4,14 +4,14 @@ import AxeBuilder from "@axe-core/playwright";
 const css = (locator: Locator, property: string) =>
   locator.evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), property);
 
-// Guards the coming-soon look: the design system was extracted from it and
-// must not restyle it. Values come from docs/design/reference/coming-soon.dc.html.
-test.describe("coming-soon page keeps its original look", () => {
+// Guards the original look: the design system was extracted from the
+// coming-soon page, and the home page keeps its values.
+test.describe("home page keeps the original look", () => {
   test("components render with the reference values", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const kicker = page.getByText("Coming soon.", { exact: true });
+    const kicker = page.getByText("UX researcher and designer.", { exact: true });
     expect(await css(kicker, "color")).toBe("rgb(255, 138, 80)");
     expect(await css(kicker, "font-weight")).toBe("600");
 
@@ -22,27 +22,20 @@ test.describe("coming-soon page keeps its original look", () => {
     expect(await css(line, "color")).toBe("rgba(0, 0, 0, 0)");
     expect(await css(line, "background-image")).toContain("linear-gradient");
 
-    const button = page.getByRole("button", { name: "Notify me" });
+    const button = page.getByRole("link", { name: "See the work" });
     expect(await css(button, "background-color")).toBe("rgb(0, 113, 227)");
     expect(await css(button, "border-radius")).toBe("980px");
     expect(await css(button, "height")).toBe("48px");
 
+    expect(await css(page.locator("main"), "padding-top")).toBe("96px");
+  });
+
+  test("the signup field keeps its look on Contact", async ({ page }) => {
+    await page.goto("/contact");
     const input = page.getByLabel("Email address");
     expect(await css(input, "background-color")).toBe("rgb(29, 29, 31)");
     expect(await css(input, "border-radius")).toBe("12px");
     expect(await css(input, "height")).toBe("48px");
-
-    const panel = page.getByLabel("Time until launch");
-    expect(await css(panel, "border-radius")).toBe("28px");
-    expect(await css(panel, "padding")).toBe("24px 8px");
-    expect(await css(panel, "background-color")).toBe("rgb(29, 29, 31)");
-
-    expect(await css(page.locator("main"), "padding-top")).toBe("96px");
-  });
-
-  test("the coming-soon page shows no navigation header", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
   });
 });
 
