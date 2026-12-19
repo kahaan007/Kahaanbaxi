@@ -123,6 +123,11 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* Anchor jumps land below the pinned header. */
+html {
+  scroll-padding-top: var(--control-height);
+}
+
 /* Room at the bottom of every page for the floating music player. */
 html[data-player="pill"] body {
   padding-bottom: 72px;
@@ -131,6 +136,6 @@ html[data-player="open"] body {
   padding-bottom: 150px;
 }
 @media (max-width: 560px) {
-  html[data-player="pill"] body { padding-bottom: 56px; }
-  html[data-player="open"] body { padding-bottom: 180px; }
+  html[data-player="pill"] body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html[data-player="open"] body { padding-bottom: calc(240px + env(safe-area-inset-bottom)); }
 }
