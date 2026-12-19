@@ -48,19 +48,21 @@ test.describe("music player", () => {
     expect(spotifyRequests).toEqual([]);
   });
 
-  test("plays after a press and keeps playing across pages without restarting", async ({ page }) => {
+  test("plays after a press and keeps playing across pages without restarting", async ({ page }, testInfo) => {
     await mockSpotify(page);
     await page.goto("/work");
     await page.getByRole("button", { name: "Listen while you browse" }).click();
 
     const player = page.getByRole("complementary", { name: "Music player" });
-    await expect(player.getByText("Listening to")).toBeVisible();
-    await expect(player.getByRole("link", { name: /Open in Spotify/ })).toHaveAttribute(
-      "href",
-      "https://open.spotify.com/playlist/TESTPLAYLIST0000000000",
-    );
-
-    await player.getByRole("button", { name: "Minimise" }).click();
+    if (testInfo.project.name !== "mobile") {
+      // On wide screens Spotify's player stays open until the visitor minimises it.
+      await expect(player.getByText("Listening to")).toBeVisible();
+      await expect(player.getByRole("link", { name: /Open in Spotify/ })).toHaveAttribute(
+        "href",
+        "https://open.spotify.com/playlist/TESTPLAYLIST0000000000",
+      );
+      await player.getByRole("button", { name: "Minimise" }).click();
+    }
     await expect(player.getByText("Test Track")).toBeVisible();
     await expect(player.getByRole("button", { name: "Pause Test Track" })).toBeVisible();
 
@@ -80,7 +82,7 @@ test.describe("music player", () => {
     await mockSpotify(page);
     await page.goto("/work");
     await page.getByRole("button", { name: "Listen while you browse" }).click();
-    await expect(page.getByText("Listening to")).toBeVisible();
+    await expect(page.locator('aside[data-status="ready"]')).toHaveCount(1);
     await page.reload();
     await expect(page.getByRole("button", { name: "Resume listening" })).toBeVisible();
     await expect(page.locator("iframe")).toHaveCount(0);
@@ -92,5 +94,26 @@ test.describe("music player", () => {
     await page.getByRole("button", { name: "Listen while you browse" }).click();
     await expect(page.getByText("Spotify isn't available right now.")).toBeVisible();
     await expect(page.getByRole("link", { name: /Open the playlist/ })).toBeVisible();
+  });
+
+  test("on phones it folds into a slim control on the left, clear of the corner badge", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "phone layout only");
+    await mockSpotify(page);
+    await page.goto("/");
+    const player = page.getByRole("complementary", { name: "Music player" });
+    await expect(player.getByText("Listen", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Listen while you browse" }).click();
+
+    // Once the music starts, Spotify's player folds away and only the control is left.
+    await expect(player.getByText("Test Track")).toBeVisible();
+    await expect(player.getByText("Listening to")).toBeHidden();
+    const box = await player.boundingBox();
+    const width = page.viewportSize()?.width ?? 0;
+    expect(box?.height).toBeLessThanOrEqual(40);
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width * 0.6);
+
+    // A tap on the track opens it again.
+    await player.getByRole("button", { name: /Test Track, show player/ }).click();
+    await expect(player.getByText("Listening to")).toBeVisible();
   });
 });

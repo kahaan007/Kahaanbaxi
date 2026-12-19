@@ -13,6 +13,8 @@ type Status = "idle" | "loading" | "ready" | "error";
 type Saved = { started: boolean; minimised: boolean; title?: string };
 
 const STORAGE_KEY = "kb-listening";
+/** Matches the phone layout in ListeningPlayer.module.css. */
+const COMPACT_QUERY = "(max-width: 560px)";
 
 function readSavedRaw(): string | null {
   try {
@@ -127,9 +129,15 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
           setStatus("ready");
           controller.play();
         });
+        // On phones, fold Spotify's player away once the music starts, leaving the slim control.
+        let folded = false;
         controller.addListener("playback_update", ({ data }) => {
           setPaused(data.isPaused);
           void lookUpTitle(data.playingURI);
+          if (!folded && !data.isPaused && window.matchMedia(COMPACT_QUERY).matches) {
+            folded = true;
+            setMinimised(true);
+          }
         });
       });
     } catch {
@@ -204,7 +212,22 @@ export function ListeningPlayer({ playlistId, playlistName }: Props) {
                 </button>
               ) : (
                 <span className={styles.pillLabel} aria-hidden="true">
-                  {status === "loading" ? "Loading Spotify…" : resumable ? "Resume listening" : "Listen while you browse"}
+                  {status === "loading" ? (
+                    <>
+                      <span className={styles.long}>Loading Spotify…</span>
+                      <span className={styles.short}>Loading…</span>
+                    </>
+                  ) : resumable ? (
+                    <>
+                      <span className={styles.long}>Resume listening</span>
+                      <span className={styles.short}>Resume</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className={styles.long}>Listen while you browse</span>
+                      <span className={styles.short}>Listen</span>
+                    </>
+                  )}
                 </span>
               )}
             </>
