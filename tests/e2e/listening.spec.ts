@@ -35,7 +35,10 @@ async function mockSpotify(page: Page) {
   await page.route("https://open.spotify.com/embed/iframe-api/v1", (route) =>
     route.fulfill({ contentType: "text/javascript", body: FAKE_API }),
   );
-  await page.route("**/api/spotify/track?id=*", (route) => route.fulfill({ json: { title: "Test Track" } }));
+  // Match on the path, not a glob: a "?" in a glob pattern is not a literal question mark.
+  await page.route((url) => url.pathname === "/api/spotify/track", (route) =>
+    route.fulfill({ json: { title: "Test Track" } }),
+  );
 }
 
 test.describe("music player", () => {
@@ -113,7 +116,7 @@ test.describe("music player", () => {
     expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(width * 0.6);
 
     // A tap on the track opens it again.
-    await player.getByRole("button", { name: /Test Track, show player/ }).click();
+    await player.getByRole("button", { name: /Test Track.*show player/ }).click();
     await expect(player.getByText("Listening to")).toBeVisible();
   });
 });
