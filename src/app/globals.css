@@ -131,6 +131,6 @@ html[data-player="open"] body {
   padding-bottom: 150px;
 }
 @media (max-width: 560px) {
-  html[data-player="pill"] body { padding-bottom: 120px; }
-  html[data-player="open"] body { padding-bottom: 210px; }
+  html[data-player="pill"] body { padding-bottom: 56px; }
+  html[data-player="open"] body { padding-bottom: 180px; }
 }

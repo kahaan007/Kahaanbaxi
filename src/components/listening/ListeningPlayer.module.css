@@ -19,7 +19,7 @@
 /* Open: one dark surface around the title row and Spotify's player, so nothing sits on top of page text. */
 .player[data-open="true"] {
   padding: var(--space-3);
-  border-radius: calc(var(--radius-field) + var(--space-3));
+  border-radius: var(--radius-field);
   background: var(--color-surface);
   gap: 0;
 }
@@ -69,7 +69,7 @@
 
 .embed {
   width: 100%;
-  border-radius: var(--radius-field);
+  border-radius: var(--space-1);
   overflow: hidden;
   background: var(--color-surface);
 }
@@ -174,11 +174,59 @@ button.pillLabel {
   outline-offset: 3px;
 }
 
+.short {
+  display: none;
+}
+
+/*
+ * Phones: a slim "Listen" control in the bottom-left corner, clear of Netlify's
+ * badge on the right. Spotify's player shows only while it starts or when tapped.
+ */
 @media (max-width: 560px) {
   .player {
     left: var(--space-gutter);
-    right: var(--space-gutter);
-    bottom: var(--space-16);
+    bottom: var(--space-3);
     width: auto;
+    max-width: 52vw;
+  }
+
+  .player[data-open="true"] {
+    right: var(--space-gutter);
+    max-width: none;
+  }
+
+  .pill {
+    height: 36px;
+    padding: 0 var(--space-3) 0 2px;
+    gap: var(--space-1);
+  }
+
+  .play {
+    width: 32px;
+    height: 32px;
+  }
+
+  .iconPlay {
+    border-width: 5px 0 5px 8px;
+    margin-left: 2px;
+  }
+
+  .iconPause {
+    width: 9px;
+    height: 10px;
+    border-left-width: 3px;
+    border-right-width: 3px;
+  }
+
+  .pillLabel {
+    font-size: var(--text-caption);
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
   }
 }
