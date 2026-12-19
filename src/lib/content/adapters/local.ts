@@ -1,12 +1,11 @@
-import type { ContentSource, Page, Project } from "../types";
+import type { ContentSource } from "../types";
+import { pages } from "@/content/pages";
+import { projects } from "@/content/projects";
 
 /**
- * Content kept in the repo. Empty until phase 7 adds pages and case studies;
- * GitHub stays the source of truth for it.
+ * Content kept in the repo, under src/content. GitHub stays the source of
+ * truth for it until a CMS adapter takes over.
  */
-const pages: Page[] = [];
-const projects: Project[] = [];
-
 export const localSource: ContentSource = {
   name: "local",
   async listPages() {

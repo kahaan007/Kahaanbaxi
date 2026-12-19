@@ -17,6 +17,8 @@ export type Project = {
   title: string;
   client?: string;
   year?: number;
+  /** Kahaan's role on the project. */
+  role?: string;
   summary: string;
   bodyHtml: string;
   coverImage?: { src: string; alt: string; width: number; height: number };

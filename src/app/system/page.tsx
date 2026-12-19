@@ -114,7 +114,7 @@ export default function SystemPage() {
             ))}
             <li>/work/[project] Case study</li>
           </ol>
-          <Caption>Routes arrive in phase 7. Until then the header above is shown only on this page.</Caption>
+          <Caption>Every page but the coming-soon home shows the header above.</Caption>
         </section>
       </main>
     </PageShell>

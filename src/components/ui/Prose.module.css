@@ -1,0 +1,62 @@
+.prose {
+  max-width: var(--measure-prose);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+}
+
+.prose :global(h2) {
+  margin: var(--space-14) 0 var(--space-5);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.prose :global(p) {
+  margin: 0 0 var(--space-5);
+}
+
+.prose :global(strong) {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.prose :global(ul) {
+  margin: 0 0 var(--space-5);
+  padding-left: var(--space-5);
+}
+
+.prose :global(li) {
+  margin-bottom: var(--space-3);
+}
+
+.prose :global(li::marker) {
+  color: var(--color-accent);
+}
+
+.prose :global(blockquote) {
+  margin: var(--space-9) 0;
+  padding: 0 0 0 var(--space-6);
+  border-left: 2px solid var(--color-accent);
+  font-size: var(--text-lede);
+  line-height: var(--leading-lede);
+  color: var(--color-text);
+}
+
+.prose :global(blockquote p) {
+  margin: 0;
+}
+
+.prose :global(cite) {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-caption);
+  font-style: normal;
+  color: var(--color-text-subtle);
+}
+
+.prose > :global(:first-child) {
+  margin-top: 0;
+}

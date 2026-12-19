@@ -1,0 +1,53 @@
+.back {
+  color: inherit;
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.facts {
+  margin: var(--space-9) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-12);
+}
+
+.facts dt {
+  font-size: var(--text-caption);
+  color: var(--color-text-subtle);
+}
+
+.facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-label);
+  color: var(--color-text);
+}
+
+.body {
+  margin-top: var(--space-14);
+}
+
+.next {
+  margin-top: var(--space-24);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--color-surface);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.nextLabel {
+  font-size: var(--text-caption);
+  color: var(--color-text-subtle);
+}
+
+.nextLink {
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.nextLink:hover {
+  color: var(--color-accent);
+}
