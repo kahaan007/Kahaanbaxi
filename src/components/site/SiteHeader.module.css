@@ -117,26 +117,17 @@
     justify-content: center;
     gap: var(--space-3);
     padding: var(--space-24) var(--space-gutter) calc(var(--space-24) + env(safe-area-inset-bottom));
+    overflow-x: hidden;
     overflow-y: auto;
-    background: var(--color-bg);
+    /* The warm glow from the page, rising from the bottom. As a background it can't widen the panel. */
+    background:
+      var(--glow-warm) 50% calc(100% + 315px) / 1100px 700px no-repeat,
+      var(--color-bg);
     visibility: hidden;
     opacity: 0;
     transition:
       opacity var(--duration-fast) var(--ease-out),
       visibility 0s linear var(--duration-fast);
-  }
-
-  /* The warm glow from the page, rising from the bottom of the panel. */
-  .list::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -45%;
-    width: 1100px;
-    height: 700px;
-    margin-left: -550px;
-    background: var(--glow-warm);
-    pointer-events: none;
   }
 
   .header[data-open="true"] .list {
