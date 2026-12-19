@@ -37,7 +37,8 @@ Read `docs/architecture/system-architecture.md` before structural changes.
 
 ## Design direction
 
-The owner's taste: brutalist, cinematic, typographically rigorous, anti-template.
-Avoid gratuitous gradients, glassmorphism, generic card grids, heavy rounding and
-decorative motion. Respect `prefers-reduced-motion`. The current coming-soon page
-is a placeholder and is not the design system; phase 6 defines that.
+The coming-soon design ("Arrive in the dark") is the house style: the owner chose it over
+three alternatives on 2026-12-19. Use the tokens in `src/app/globals.css` and the components
+in `src/components/ui/` (see `docs/design/design-system.md`). Do not restyle it or introduce a
+new direction without the owner's approval. The coming-soon page's look is guarded by
+`tests/e2e/design-system.spec.ts`. Respect `prefers-reduced-motion`.

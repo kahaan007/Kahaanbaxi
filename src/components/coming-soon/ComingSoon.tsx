@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button, Caption, Display, Kicker, Lede, PageShell, Panel, TextField, reveal } from "@/components/ui";
 import { countdownUnits } from "./countdown";
 import { LAUNCH_LIST_FORM, submitLaunchList } from "./submitLaunchList";
 import { useNow } from "./useNow";
@@ -28,19 +29,26 @@ export function ComingSoon({ launchAt, ownerName }: Props) {
     }
   }
 
+  const r0 = reveal(0);
+  const r1 = reveal(1);
+  const r2 = reveal(2);
+  const r3 = reveal(3);
+  const r4 = reveal(4);
+
   return (
-    <div className={styles.page}>
-      <div aria-hidden="true" className={`${styles.glow} ${styles.glowWarm}`} />
-      <div aria-hidden="true" className={`${styles.glow} ${styles.glowCool}`} />
-
+    <PageShell ownerName={ownerName}>
       <main className={styles.main}>
-        <p className={`${styles.kicker} ${styles.up}`}>Coming soon.</p>
-        <h1 className={`${styles.title} ${styles.up} ${styles.d1}`}>Arrive in the dark.</h1>
-        <p className={`${styles.lede} ${styles.up} ${styles.d2}`}>
+        <Kicker className={r0.className} style={r0.style}>
+          Coming soon.
+        </Kicker>
+        <Display className={r1.className} style={r1.style}>
+          Arrive in the dark.
+        </Display>
+        <Lede className={r2.className} style={r2.style}>
           Something new is on its way. Leave your email and be the first to know.
-        </p>
+        </Lede>
 
-        <div className={`${styles.signup} ${styles.up} ${styles.d3}`}>
+        <div className={`${styles.signup} ${r3.className}`} style={r3.style}>
           {status === "joined" ? (
             <div role="status" className={styles.joined}>
               You are on the list.
@@ -53,46 +61,39 @@ export function ComingSoon({ launchAt, ownerName }: Props) {
                   <label htmlFor="company">Leave this empty</label>
                   <input id="company" name="company" tabIndex={-1} autoComplete="off" />
                 </div>
-                <label htmlFor="email" className="visually-hidden">
-                  Email address
-                </label>
-                <input
+                <TextField
                   id="email"
+                  label="Email address"
                   name="email"
                   type="email"
                   required
                   autoComplete="email"
                   placeholder="Email address"
-                  className={styles.input}
                 />
-                <button type="submit" className={styles.button} disabled={status === "sending"}>
+                <Button type="submit" disabled={status === "sending"}>
                   {status === "sending" ? "Sending…" : "Notify me"}
-                </button>
+                </Button>
               </form>
               {status === "error" ? (
                 <p role="alert" className={styles.error}>
                   That didn&apos;t go through. Please try again.
                 </p>
               ) : (
-                <p className={styles.note}>One email, on launch day. Nothing else.</p>
+                <Caption>One email, on launch day. Nothing else.</Caption>
               )}
             </>
           )}
         </div>
 
-        <div className={`${styles.countdown} ${styles.up} ${styles.d4}`} aria-label="Time until launch">
+        <Panel className={`${styles.countdown} ${r4.className}`} style={r4.style} aria-label="Time until launch">
           {units.map((unit) => (
             <div key={unit.label} className={styles.unit}>
               <div className={styles.unitValue}>{unit.value}</div>
               <div className={styles.unitLabel}>{unit.label}</div>
             </div>
           ))}
-        </div>
+        </Panel>
       </main>
-
-      <footer className={styles.footer}>
-        <span>{ownerName}</span>
-      </footer>
-    </div>
+    </PageShell>
   );
 }
