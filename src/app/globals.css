@@ -30,6 +30,7 @@
 
   --text-display: clamp(44px, 8.6vw, 120px);
   --text-display-page: clamp(40px, 6.4vw, 80px);
+  --text-display-reflection: clamp(34px, 5.6vw, 76px);
   --text-numeral: clamp(36px, 5vw, 56px);
   --text-kicker: clamp(17px, 1.6vw, 21px);
   --text-lede: clamp(17px, 1.7vw, 21px);
@@ -76,6 +77,10 @@
   --duration-enter: 1s;
   --stagger: 0.1s;
   --duration-ambient: 14s;
+  --duration-reflection-out: 0.9s;
+  --duration-reflection-in: 1.2s;
+  --delay-reflection-in: 0.45s;
+  --blur-reflection: 14px;
 }
 
 *,
@@ -116,4 +121,12 @@ button:focus-visible {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Room at the bottom of every page for the floating music player. */
+html[data-player="pill"] body {
+  padding-bottom: 72px;
+}
+html[data-player="open"] body {
+  padding-bottom: 150px;
 }

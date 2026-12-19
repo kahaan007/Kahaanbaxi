@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { RotatingHeadline } from "@/components/reflections/RotatingHeadline";
 import { Button, Caption, Display, Kicker, Lede, PageShell, Panel, TextField, reveal } from "@/components/ui";
 import { countdownUnits } from "./countdown";
 import { LAUNCH_LIST_FORM, submitLaunchList } from "./submitLaunchList";
@@ -10,9 +11,11 @@ import styles from "./ComingSoon.module.css";
 type Props = {
   launchAt: string;
   ownerName: string;
+  /** Lines for the rotating headline. With none, the original headline shows. */
+  headlines?: { id: string; text: string }[];
 };
 
-export function ComingSoon({ launchAt, ownerName }: Props) {
+export function ComingSoon({ launchAt, ownerName, headlines = [] }: Props) {
   const now = useNow();
   const [status, setStatus] = useState<"idle" | "sending" | "joined" | "error">("idle");
   const units = countdownUnits(launchAt, now);
@@ -41,9 +44,13 @@ export function ComingSoon({ launchAt, ownerName }: Props) {
         <Kicker className={r0.className} style={r0.style}>
           Coming soon.
         </Kicker>
-        <Display className={r1.className} style={r1.style}>
-          Arrive in the dark.
-        </Display>
+        {headlines.length > 0 ? (
+          <RotatingHeadline lines={headlines} className={r1.className} style={r1.style} />
+        ) : (
+          <Display className={r1.className} style={r1.style}>
+            Arrive in the dark.
+          </Display>
+        )}
         <Lede className={r2.className} style={r2.style}>
           Something new is on its way. Leave your email and be the first to know.
         </Lede>

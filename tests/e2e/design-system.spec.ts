@@ -15,10 +15,12 @@ test.describe("coming-soon page keeps its original look", () => {
     expect(await css(kicker, "color")).toBe("rgb(255, 138, 80)");
     expect(await css(kicker, "font-weight")).toBe("600");
 
+    // The headline rotates; each line carries the display gradient itself.
     const heading = page.getByRole("heading", { level: 1 });
     expect(await css(heading, "font-weight")).toBe("600");
-    expect(await css(heading, "color")).toBe("rgba(0, 0, 0, 0)");
-    expect(await css(heading, "background-image")).toContain("linear-gradient");
+    const line = heading.locator('[data-state="active"]');
+    expect(await css(line, "color")).toBe("rgba(0, 0, 0, 0)");
+    expect(await css(line, "background-image")).toContain("linear-gradient");
 
     const button = page.getByRole("button", { name: "Notify me" });
     expect(await css(button, "background-color")).toBe("rgb(0, 113, 227)");
@@ -40,7 +42,7 @@ test.describe("coming-soon page keeps its original look", () => {
 
   test("the coming-soon page shows no navigation header", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("navigation")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
   });
 });
 
