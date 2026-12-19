@@ -5,8 +5,8 @@
  * into PLAYLIST_URL. Leave it empty to hide the player everywhere.
  * NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL, if set at build time, overrides it (used by tests).
  */
-const PLAYLIST_URL = "";
-const PLAYLIST_NAME = "The playlist";
+const PLAYLIST_URL = "https://open.spotify.com/playlist/7aFRfYmQp5GX56ieHxymng";
+const PLAYLIST_NAME = "Kahaan's playlist";
 
 export const listening = {
   playlistUrl: process.env.NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL || PLAYLIST_URL,
