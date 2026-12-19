@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coming soon hero</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="7c977665-3b1d-4bf9-8750-8b7f0f8c2be9" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#a1a1a6;text-decoration:none;transition:color .3s ease}a:hover{color:#f5f5f7}
+a:focus-visible,button:focus-visible{outline:2px solid #2997ff;outline-offset:3px}
+input{outline:none;transition:box-shadow .3s ease}
+input::placeholder{color:#86868b}
+input:focus{box-shadow:0 0 0 4px rgba(0,113,227,.55)}
+button{transition:background .3s ease}button:hover{background:#0077ed}button:active{background:#006edb}
+@keyframes ambient{from{opacity:.7;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.glow{animation:ambient 14s ease-in-out infinite alternate}
+.up{animation:up 1s cubic-bezier(.28,.11,.32,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+@media (max-width:560px){.nav-r{display:none}}
+@media (prefers-reduced-motion: reduce){.glow,.up{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;width:100%;min-height:900px;box-sizing:border-box;overflow:hidden;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',Inter,'Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased">
+  <div aria-hidden="true" class="glow" style="position:absolute;left:50%;bottom:-38%;width:1500px;height:900px;margin-left:-750px;background:radial-gradient(closest-side,rgba(255,112,48,.42),rgba(150,60,40,.16) 55%,transparent 100%);pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;left:50%;top:-30%;width:1100px;height:600px;margin-left:-550px;background:radial-gradient(closest-side,rgba(60,90,200,.18),transparent 100%);pointer-events:none"></div>
+
+  <header style="position:relative;height:48px;box-sizing:border-box;padding:0 clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:-.01em">
+  </header>
+
+  <main style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px clamp(20px,4vw,48px) 64px">
+    <div class="up" style="font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:-.01em;color:#ff8a50;margin-bottom:12px">Coming soon.</div>
+    <h1 class="up d1" style="margin:0;font-size:clamp(44px,8.6vw,120px);font-weight:600;line-height:1.04;letter-spacing:-.04em;background:linear-gradient(180deg,#f5f5f7 30%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent">Arrive in the dark.</h1>
+    <p class="up d2" style="margin:20px 0 0;max-width:520px;font-size:clamp(17px,1.7vw,21px);line-height:1.38;letter-spacing:.01em;color:#a1a1a6">Something new is on its way. Leave your email and be the first to know.</p>
+
+    <div class="up d3" style="margin-top:36px;width:100%;max-width:460px">
+      <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+        <input id="email" type="email" required="" placeholder="Email address" onChange="{{ setEmail }}" style="flex:1 1 240px;min-width:0;height:48px;box-sizing:border-box;padding:0 18px;border:0;border-radius:12px;background:#1d1d1f;color:#f5f5f7;font:inherit;font-size:17px">
+        <button type="submit" style="height:48px;padding:0 24px;border:0;border-radius:980px;background:#0071e3;color:#fff;font:inherit;font-size:17px;font-weight:500;cursor:pointer">Notify me</button>
+      </form>
+      <div style="margin-top:12px;font-size:13px;color:#86868b">One email, on launch day. Nothing else.</div>
+      </sc-if>
+      <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="height:48px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;letter-spacing:-.01em">You are on the list.</div>
+      </sc-if>
+    </div>
+
+    <div class="up d4" style="margin-top:56px;display:flex;border-radius:28px;background:#1d1d1f;padding:24px 8px">
+      <sc-for list="{{ units }}" as="u" hint-placeholder-count="3">
+      <div style="min-width:clamp(84px,14vw,128px);padding:0 12px;text-align:center">
+        <div style="font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums">{{ u.value }}</div>
+        <div style="margin-top:4px;font-size:14px;color:#a1a1a6">{{ u.label }}</div>
+      </div>
+      </sc-for>
+    </div>
+  </main>
+
+  <footer style="position:relative;padding:0 clamp(20px,4vw,48px) 28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#86868b">
+    <span>Kahaan Baxi</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { now: Date.now(), joined: false, email: '' };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 10000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const target = new Date('2027-03-01T00:00:00+05:30').getTime();
+    const s = Math.max(0, Math.floor((target - (this.state.now || Date.now())) / 1000));
+    const p = (n) => String(n).padStart(2, '0');
+    return {
+      units: [
+        { value: p(Math.floor(s / 86400)), label: 'Days' },
+        { value: p(Math.floor(s / 3600) % 24), label: 'Hours' },
+        { value: p(Math.floor(s / 60) % 60), label: 'Minutes' }
+      ],
+      joined: this.state.joined,
+      notJoined: !this.state.joined,
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      submit: (e) => { e.preventDefault(); this.setState({ joined: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
