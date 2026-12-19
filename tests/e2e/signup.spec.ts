@@ -31,7 +31,8 @@ test.describe("launch list signup", () => {
     await page.getByLabel("Email address").fill("reader@example.com");
     await page.getByRole("button", { name: "Notify me" }).click();
 
-    await expect(page.getByRole("alert")).toContainText("didn't go through");
+    // Next.js adds its own empty role="alert" route announcer, so match by text.
+    await expect(page.getByRole("alert").filter({ hasText: "didn't go through" })).toBeVisible();
     await expect(page.getByLabel("Email address")).toBeVisible();
   });
 
