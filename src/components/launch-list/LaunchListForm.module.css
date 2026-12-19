@@ -1,0 +1,25 @@
+.signup {
+  width: 100%;
+  max-width: var(--measure-form);
+}
+
+.form {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.error {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-caption);
+  color: var(--color-accent);
+}
+
+.joined {
+  height: var(--control-height);
+  display: flex;
+  align-items: center;
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
