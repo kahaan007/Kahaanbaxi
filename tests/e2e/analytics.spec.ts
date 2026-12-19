@@ -25,6 +25,11 @@ async function commands(page: Page): Promise<Command[]> {
   );
 }
 
+/** gtag.js loads after hydration, so once it has, the click and scroll listeners are attached. */
+async function ready(page: Page) {
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __gtagLoaded?: boolean }).__gtagLoaded)).toBe(true);
+}
+
 async function events(page: Page, name: string) {
   return (await commands(page)).filter((c) => c[0] === "event" && c[1] === name).map((c) => c[2] as Record<string, unknown>);
 }
@@ -118,6 +123,7 @@ test.describe("analytics with a measurement ID", () => {
   test("scroll depth fires each threshold once per page", async ({ page }) => {
     await stubGtag(page);
     await page.goto("/work/alinma-bank");
+    await ready(page);
     // Landing straight on a case study still counts its view (the queue exists before hydration).
     await expect.poll(() => events(page, "project_view")).toEqual([expect.objectContaining({ project_slug: "alinma-bank" })]);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -135,6 +141,7 @@ test.describe("analytics with a measurement ID", () => {
       route.request().method() === "POST" ? route.fulfill({ status: fail ? 500 : 200, body: "" }) : route.continue(),
     );
     await page.goto("/contact");
+    await ready(page);
     await page.getByLabel("Email address").fill("reader@example.com");
     await page.getByRole("button", { name: "Notify me" }).click();
     await expect(page.getByRole("alert")).toBeVisible();
@@ -150,6 +157,7 @@ test.describe("analytics with a measurement ID", () => {
   test("email, phone and outbound links are classified without sending addresses", async ({ page }) => {
     await stubGtag(page);
     await page.goto("/about");
+    await ready(page);
     await page.evaluate(() => {
       const links = [
         ["mailto:hello@example.com", "hello@example.com"],
