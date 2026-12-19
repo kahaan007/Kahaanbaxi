@@ -123,6 +123,11 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* Anchor jumps land below the pinned header. */
+html {
+  scroll-padding-top: var(--control-height);
+}
+
 /* Room at the bottom of every page for the floating music player. */
 html[data-player="pill"] body {
   padding-bottom: 72px;

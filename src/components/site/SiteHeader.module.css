@@ -2,6 +2,8 @@
  * Site header. Wide screens: name left, links right, as before.
  * At 720px and below the links fold behind a two-bar menu button and open as a
  * full-screen black panel with the warm glow, in the display type of the house style.
+ * On every width the header stays pinned to the top as a translucent, blurred bar,
+ * the same glass as the phone music player; the slot keeps its 48px in the page flow.
  * All values come from the tokens in src/app/globals.css.
  */
 .slot {
@@ -11,7 +13,10 @@
 }
 
 .header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 30; /* above the music player (10) */
   height: var(--control-height);
   padding: 0 var(--space-gutter);
@@ -20,6 +25,41 @@
   justify-content: space-between;
   font-size: var(--text-label);
   letter-spacing: var(--tracking-tight);
+}
+
+/*
+ * The glass sits on its own layer behind the header's content. Putting the blur on
+ * the header itself would trap the full-screen menu panel inside the 48px bar.
+ */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* The open menu is already a full black panel, so the bar steps back. */
+.header[data-open="true"]::before {
+  opacity: 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before {
+    background: rgba(0, 0, 0, 0.9);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header::before {
+    background: var(--color-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .brand {
@@ -51,14 +91,6 @@
 }
 
 @media (max-width: 720px) {
-  /* Open: the header stays pinned to the top so the close button is always in reach. */
-  .header[data-open="true"] {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-  }
-
   .toggle {
     position: relative;
     z-index: 1;

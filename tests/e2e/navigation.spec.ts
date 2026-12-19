@@ -12,6 +12,30 @@ test.describe("primary navigation", () => {
     for (const label of labels) await expect(nav.getByRole("link", { name: label })).toBeVisible();
   });
 
+  test("the header stays pinned to the top as a blurred bar while the page scrolls", async ({ page }) => {
+    await page.goto("/work/hike-messenger");
+    const header = page.getByRole("banner");
+    await page.mouse.wheel(0, 1500);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+    const box = await header.boundingBox();
+    expect(box?.y).toBe(0);
+    const blur = await header.evaluate((el) => {
+      const style = getComputedStyle(el, "::before");
+      return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
+    });
+    expect(blur).toContain("blur");
+  });
+
+  test("the open phone menu still covers the whole screen under the pinned header", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone layout only");
+    await page.goto("/about");
+    await page.getByRole("button", { name: "Menu" }).click();
+    const list = page.locator('nav[aria-label="Primary"] ul');
+    const box = await list.boundingBox();
+    const viewport = page.viewportSize() ?? { width: 0, height: 0 };
+    expect(box?.height).toBeGreaterThanOrEqual(viewport.height - 1);
+  });
+
   test.describe("on phones", () => {
     test.skip(({ isMobile }) => !isMobile, "phone layout only");
 
