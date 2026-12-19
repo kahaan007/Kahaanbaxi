@@ -1,0 +1,32 @@
+/**
+ * The content contract the frontend depends on. Every content source
+ * (files in the repo today, WordPress later) maps its data to these types,
+ * so pages never import a CMS client directly.
+ */
+export type Page = {
+  slug: string;
+  title: string;
+  summary?: string;
+  /** Sanitised HTML. Adapters are responsible for sanitising. */
+  bodyHtml: string;
+  updatedAt?: string;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  client?: string;
+  year?: number;
+  summary: string;
+  bodyHtml: string;
+  coverImage?: { src: string; alt: string; width: number; height: number };
+  updatedAt?: string;
+};
+
+export interface ContentSource {
+  readonly name: "local" | "wordpress";
+  listPages(): Promise<Page[]>;
+  getPage(slug: string): Promise<Page | null>;
+  listProjects(): Promise<Project[]>;
+  getProject(slug: string): Promise<Project | null>;
+}
