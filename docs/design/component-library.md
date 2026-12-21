@@ -20,7 +20,9 @@ All in `src/components/ui/`, exported from `@/components/ui`. See them rendered 
 ## Page-specific pieces
 - `src/components/reflections/RotatingHeadline`: the home h1, rotating reflections.
 - `src/components/listening/ListeningPlayer`: floating Spotify player, in the root layout.
-- `src/components/work/ProjectList`: case study index, on Home and /work.
+- `src/components/work/ProjectList`: case study index, on /work.
+- `src/components/work/ProjectDeck`: interactive stacked deck of 12 cards, on Home.
+- `src/components/work/WorkScrollShowcase`: sticky first-fold hero that blurs as the card deck overlaps and scrolls through all cards.
 - `src/components/launch-list/LaunchListForm`: email signup (Netlify Forms), on /contact.
 
 ## Rules

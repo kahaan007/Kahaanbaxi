@@ -1,11 +1,11 @@
-/* Home: the centred hero keeps the original coming-soon composition; the work list below uses the content column. */
+/* Home: the centred hero fills the first viewport; the card deck overlaps it on scroll. */
 .main {
   position: relative;
   flex: 1;
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: var(--space-24) var(--space-gutter) var(--space-24);
+  padding: var(--space-24) var(--space-gutter) var(--space-12);
 }
 
 .hero {
@@ -33,10 +33,8 @@
   font-size: var(--text-body);
 }
 
-.work {
-  margin-top: var(--space-24);
-}
-
-.workTitle {
-  margin-bottom: var(--space-5);
+@media (max-width: 720px) {
+  .main {
+    padding-top: 0;
+  }
 }

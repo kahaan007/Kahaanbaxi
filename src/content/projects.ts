@@ -13,6 +13,11 @@ export const projects: Project[] = [
     client: "Hike Messenger",
     year: 2018,
     role: "UX Researcher",
+    about: {
+      subtitle: "India · Consumer messaging · 2018",
+      description:
+        "An Indian messaging app launched in 2012 as smartphones and mobile data expanded, competing in a market where WhatsApp held roughly 90% share.",
+    },
     summary:
       "Research at an Indian messaging app competing with a rival that held 90% of the market: surveys, calling exercises, prototype tests, more than 100 usability sessions and ethnography in two countries.",
     bodyHtml: `
@@ -52,6 +57,11 @@ export const projects: Project[] = [
     client: "Alinma Bank",
     year: 2022,
     role: "UX Researcher & Designer",
+    about: {
+      subtitle: "Riyadh, Saudi Arabia · Retail banking · 2022",
+      description:
+        "A Saudi retail bank whose in-house Digital Factory rebuilt its 2013 retail banking app from scratch as part of Saudi Vision 2030.",
+    },
     summary:
       "Rebuilding the research practice inside a Saudi bank's digital factory, for a retail banking app redesigned from scratch under Saudi Vision 2030.",
     bodyHtml: `
@@ -90,6 +100,11 @@ export const projects: Project[] = [
     title: "Reliablii: Practice management for dental clinics",
     client: "Reliablii",
     role: "UX designer, 0 to 1",
+    about: {
+      subtitle: "Austin, Texas · Dental practice software",
+      description:
+        "An early-stage startup building a browser-based practice management tool designed around the day-to-day workflows of dental clinic front desks.",
+    },
     summary:
       "Designing the first version of a browser-based practice management tool for the front desk of dental clinics in Austin, Texas, with two founders and a two-month runway to an MVP.",
     bodyHtml: `
@@ -125,6 +140,11 @@ export const projects: Project[] = [
     client: "Hyper Island master's thesis",
     year: 2021,
     role: "Researcher",
+    about: {
+      subtitle: "Hyper Island & Teesside University, UK · 2021",
+      description:
+        "MA in Digital Experience Design — a multidisciplinary programme centred on learning by doing with real clients, design thinking, prototyping, and emerging technology.",
+    },
     summary:
       "My Digital Experience Design thesis asked how persuasion techniques can raise motivation and engagement ethically, and tested a framework of rewards on The LifeNaut Project.",
     bodyHtml: `
