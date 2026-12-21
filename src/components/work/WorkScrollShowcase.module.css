@@ -48,12 +48,12 @@
 .deckSticky {
   position: sticky;
   top: var(--control-height);
-  height: calc(100svh - var(--control-height));
+  min-height: calc(100svh - var(--control-height));
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: var(--space-3) 0 var(--space-16);
+  justify-content: safe center;
+  padding: var(--space-6) 0 var(--space-16);
 }
 
 .deckTrack[data-expanded="true"] .deckSticky {
@@ -78,7 +78,7 @@
   }
 
   .deckSticky {
-    padding: var(--space-3) 0 calc(84px + env(safe-area-inset-bottom));
+    padding: var(--space-6) 0 calc(76px + env(safe-area-inset-bottom));
   }
 }
 

@@ -526,11 +526,15 @@
   }
 
   .stage {
-    padding-bottom: 54px;
+    padding-bottom: 46px;
   }
 
   .card {
-    min-height: 296px;
+    min-height: 280px;
+  }
+
+  .expandRow {
+    margin-top: var(--space-3);
   }
 
   .cardInner {
