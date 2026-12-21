@@ -1,0 +1,111 @@
+.showcase {
+  --card-count: 12;
+  --scroll-step: 26svh;
+  position: relative;
+  width: 100%;
+}
+
+/*
+ * Hero fills the first viewport fold and stays sticky behind the rising card deck.
+ * On desktop, main keeps its 96px top padding (guarded by design-system.spec.ts),
+ * so the hero height subtracts both the 48px header and that 96px offset.
+ */
+.heroWrap {
+  position: sticky;
+  top: calc(var(--control-height) + var(--space-24));
+  z-index: 1;
+  min-height: calc(100svh - var(--control-height) - var(--space-24));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroInner {
+  --hero-progress: 0;
+  --hero-blur: 0px;
+  padding: var(--space-6) 0 var(--space-12);
+  opacity: calc(1 - var(--hero-progress) * 0.92);
+  filter: blur(var(--hero-blur));
+  transform: scale(calc(1 - var(--hero-progress) * 0.06));
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+/*
+ * Deck track rises over the sticky hero (z-index: 2) and provides scroll room
+ * so scrolling vertically flips through all cards while the deck stays pinned.
+ */
+.deckTrack {
+  position: relative;
+  z-index: 2;
+  height: calc(100svh - var(--control-height) + max(0, var(--card-count) - 1) * var(--scroll-step));
+}
+
+.deckTrack[data-expanded="true"] {
+  height: auto;
+}
+
+.deckSticky {
+  position: sticky;
+  top: var(--control-height);
+  height: calc(100svh - var(--control-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) 0 var(--space-16);
+}
+
+.deckTrack[data-expanded="true"] .deckSticky {
+  position: relative;
+  top: auto;
+  height: auto;
+  padding-top: var(--space-6);
+}
+
+@media (max-width: 720px) {
+  .heroWrap {
+    top: var(--control-height);
+    min-height: calc(100svh - var(--control-height));
+  }
+
+  .heroInner {
+    padding: var(--space-6) 0 calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .deckTrack {
+    --scroll-step: 22svh;
+  }
+
+  .deckSticky {
+    padding: var(--space-3) 0 calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroWrap {
+    position: relative;
+    top: auto;
+    min-height: auto;
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .heroInner {
+    padding: 0;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .deckTrack {
+    height: auto;
+    margin-top: var(--space-12);
+  }
+
+  .deckSticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 0 0 var(--space-12);
+  }
+}

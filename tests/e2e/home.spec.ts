@@ -28,6 +28,61 @@ test.describe("home page", () => {
     expect(errors).toEqual([]);
   });
 
+  test("selected work renders as an interactive deck of 12 cards", async ({ page }) => {
+    await page.goto("/");
+    const deck = page.getByTestId("project-deck");
+    await expect(deck).toBeVisible();
+    await expect(deck.locator("[data-offset]")).toHaveCount(12);
+
+    const progress = page.getByTestId("deck-progress");
+    await expect(progress).toHaveAttribute("data-complete", "false");
+
+    const activeCard = page.getByTestId("active-deck-card");
+    await expect(activeCard).toContainText("Hike Messenger: Life through Stickers");
+
+    // Arrow keys step forward and backward through the deck.
+    await deck.focus();
+    await deck.dispatchEvent("keydown", { key: "ArrowRight" });
+    await expect(activeCard).toContainText("Alinma Bank: The Arab Connection");
+
+    await deck.dispatchEvent("keydown", { key: "ArrowLeft" });
+    await expect(activeCard).toContainText("Hike Messenger: Life through Stickers");
+
+    // Wrapping backward lands on the last card and hides the completed donut ring.
+    await deck.dispatchEvent("keydown", { key: "ArrowLeft" });
+    await expect(activeCard).toContainText("Coming soon");
+    await expect(progress).toHaveAttribute("data-complete", "true");
+
+    // Tapping the app icon & company name opens the info modal.
+    await deck.dispatchEvent("keydown", { key: "ArrowRight" });
+    await activeCard.getByRole("button", { name: "About Hike Messenger" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Hike Messenger");
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toHaveCount(0);
+
+    // On mobile viewports, Expand switches to list view and swaps the donut for a back button.
+    const expandButton = page.getByTestId("deck-expand-button");
+    if (await expandButton.isVisible()) {
+      await expandButton.click();
+      await expect(deck).toHaveAttribute("data-expanded", "true");
+      await expect(page.getByTestId("deck-back-button")).toBeVisible();
+      await expect(page.getByTestId("deck-progress")).toHaveCount(0);
+      await page.getByTestId("deck-back-button").click();
+      await expect(deck).toHaveAttribute("data-expanded", "false");
+      await expect(page.getByTestId("deck-progress")).toBeVisible();
+    }
+
+    // No horizontal overflow on desktop or mobile viewports.
+    const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(noOverflow).toBe(true);
+
+    // Navigate into the case study from the active card.
+    await activeCard.getByRole("link").click();
+    await expect(page).toHaveURL(/\/work\/hike-messenger$/);
+  });
+
   test("See the work goes to the work page without a reload", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));

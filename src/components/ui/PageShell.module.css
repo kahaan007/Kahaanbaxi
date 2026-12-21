@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: max(100vh, 640px);
-  overflow: hidden;
+  overflow: clip;
   background: var(--color-bg);
   color: var(--color-text);
   display: flex;

@@ -19,6 +19,10 @@ export type Project = {
   year?: number;
   /** Kahaan's role on the project. */
   role?: string;
+  /** Tenure or duration in years (shown at the bottom of the card). */
+  duration?: string;
+  /** Brief context about the product, company, or institution for the card modal. */
+  about?: { subtitle?: string; description: string };
   summary: string;
   bodyHtml: string;
   coverImage?: { src: string; alt: string; width: number; height: number };
