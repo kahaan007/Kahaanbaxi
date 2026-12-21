@@ -44,7 +44,7 @@ GitHub: source of truth. PR → CI (lint, typecheck, build, Playwright + axe)
 1. **CMS:** stay with repo content, use an existing WordPress.com site, or self-host WordPress at `cms.kahaanbaxi.com`.
 2. **Netlify Forms detection (owner confirmed on 2026-12-19):** the signup form posts to Netlify Forms (form `launch-list`, declared in `public/__forms.html`). Form detection must be on for the site (Netlify → Forms) or submissions are dropped.
 3. **Launch date:** the countdown targets 2027-03-01 IST (`src/lib/site.ts`). Confirm or change.
-4. **www record:** add a `www` CNAME to the Netlify site at WordPress.com DNS (needs the Netlify site name and approval).
+4. **www record:** add a `www` CNAME to the Netlify site at WordPress.com DNS (needs the Netlify site name and approval). Plan: [dns-migration-plan.md](../operations/dns-migration-plan.md).
 5. **Branch protection on `main`:** require CI to pass before merge (repository setting, owner's approval).
 
 ## Phases
