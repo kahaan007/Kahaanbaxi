@@ -11,10 +11,6 @@ test.describe("home page keeps the original look", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const kicker = page.getByText("UX researcher and designer.", { exact: true });
-    expect(await css(kicker, "color")).toBe("rgb(255, 138, 80)");
-    expect(await css(kicker, "font-weight")).toBe("600");
-
     // The headline rotates; each line carries the display gradient itself.
     const heading = page.getByRole("heading", { level: 1 });
     expect(await css(heading, "font-weight")).toBe("600");

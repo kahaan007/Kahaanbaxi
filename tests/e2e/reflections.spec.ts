@@ -37,19 +37,6 @@ test.describe("rotating home headline", () => {
     }
   });
 
-  test("the pause button stops the rotation", async ({ page }) => {
-    await page.clock.install();
-    await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Pause reflections" });
-    await toggle.click();
-    await expect(page.getByRole("button", { name: "Play reflections" })).toHaveAttribute("aria-pressed", "true");
-    // Move the pointer and focus away, so only the pause button holds the rotation.
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    await page.clock.fastForward(30_000);
-    await expect(page.locator(active)).toHaveText(lines[0].text);
-  });
-
   test("blurs lines in and out, and drops the blur for reduced motion", async ({ page }) => {
     await page.goto("/");
     const idle = page.locator('[data-testid="rotating-headline"] [data-state="idle"]').first();

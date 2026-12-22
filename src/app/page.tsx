@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { HomeFooter } from "@/components/site/HomeFooter";
 import { RotatingHeadline } from "@/components/reflections/RotatingHeadline";
-import { ButtonLink, Kicker, Lede, PageShell, Title, reveal } from "@/components/ui";
+import { ButtonLink, Lede, PageShell, Title, reveal } from "@/components/ui";
 import { WorkScrollShowcase } from "@/components/work/WorkScrollShowcase";
 import type { DeckCard } from "@/components/work/ProjectDeck";
 import { analyticsAttrs } from "@/lib/analytics";
@@ -34,23 +35,19 @@ export default async function HomePage() {
   const projectCards: DeckCard[] = projects.slice(0, DECK_SIZE).map((project) => ({ kind: "project", project }));
   const remaining = Math.max(0, DECK_SIZE - projectCards.length);
   const deckItems: DeckCard[] = [...projectCards, ...createUpcomingCards(projectCards.length, remaining)];
-  const r = [reveal(0), reveal(1), reveal(2), reveal(3)];
+  const r = [reveal(0), reveal(1), reveal(2)];
 
   return (
-    <PageShell ownerName={siteConfig.name} showHeader currentPath="/">
+    <PageShell ownerName={siteConfig.name} showHeader currentPath="/" footer={<HomeFooter />}>
       <main id="main" className={styles.main}>
         <WorkScrollShowcase
           hero={
             <section className={styles.hero} aria-label="Introduction">
-              <Kicker className={r[0].className} style={r[0].style}>
-                UX researcher and designer.
-              </Kicker>
-              <RotatingHeadline lines={lines} className={r[1].className} style={r[1].style} />
-              <Lede className={`${styles.lede} ${r[2].className}`} style={r[2].style}>
-                I research and design digital products, from messaging apps and banking to tools for dental clinics. Based in
-                New Delhi.
+              <RotatingHeadline lines={lines} className={r[0].className} style={r[0].style} />
+              <Lede className={`${styles.lede} ${r[1].className}`} style={r[1].style}>
+                Wearing many hats, shifting between people, processes and possibilities to design meaningful experiences.
               </Lede>
-              <div className={`${styles.actions} ${r[3].className}`} style={r[3].style}>
+              <div className={`${styles.actions} ${r[2].className}`} style={r[2].style}>
                 <ButtonLink href="/work" {...analyticsAttrs("cta_click", { button_name: "See the work", cta_location: "home_hero" })}>
                   See the work
                 </ButtonLink>

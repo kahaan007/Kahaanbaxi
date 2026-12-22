@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { analyticsAttrs } from "@/lib/analytics";
+import {
+  preloadHeroBurstAudio,
+  unlockAndPlayHeroBurst,
+} from "./heroBurstSound";
 import styles from "./RotatingHeadline.module.css";
 
 type Props = {
@@ -16,16 +19,64 @@ type Props = {
 /**
  * The page's h1, cycling through lines with a blur-out, blur-in transition.
  * Every line sits in the same grid cell, so the heading keeps the height of the
- * longest one and nothing below it moves. Only opacity and filter animate.
- * Rotation pauses on hover or focus, while the tab is hidden, and with the
- * pause button (WCAG 2.2.2). Reduced motion swaps the blur for a short fade.
+ * longest one and nothing below it moves. On initial load, the first line plays
+ * a one-shot AI-inspired radial mesh gradient burst synchronized with a 560ms
+ * electronic thump + crystalline shimmer before returning to its original colour.
  */
 export function RotatingHeadline({ lines, interval = 10_000, className, style }: Props) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const running = lines.length > 1 && !paused && !held && !hidden;
+  const [burstRun, setBurstRun] = useState(0);
+
+  const running = lines.length > 1 && !held && !hidden;
+
+  // Preload audio buffer, run the burst at 350ms, and if browser autoplay blocked
+  // initial sound, synchronize a single unlocked audio+visual burst on first gesture.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    preloadHeroBurstAudio();
+
+    let unlocked = false;
+    const triggerSyncedBurst = async () => {
+      if (unlocked) return;
+      const played = await unlockAndPlayHeroBurst(false);
+      if (played) {
+        unlocked = true;
+        setBurstRun((n) => n + 1);
+        cleanupListeners();
+      }
+    };
+
+    const onGesture = () => {
+      void triggerSyncedBurst();
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("touchend", onGesture);
+      window.removeEventListener("keydown", onGesture);
+    };
+
+    window.addEventListener("pointerdown", onGesture, { passive: true });
+    window.addEventListener("touchend", onGesture, { passive: true });
+    window.addEventListener("keydown", onGesture, { passive: true });
+
+    const burstTimer = window.setTimeout(async () => {
+      setBurstRun(1);
+      const played = await unlockAndPlayHeroBurst(false);
+      if (played) {
+        unlocked = true;
+        cleanupListeners();
+      }
+    }, 350);
+
+    return () => {
+      window.clearTimeout(burstTimer);
+      cleanupListeners();
+    };
+  }, []);
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.visibilityState === "hidden");
@@ -43,20 +94,24 @@ export function RotatingHeadline({ lines, interval = 10_000, className, style }:
   const current = lines[index % lines.length];
 
   return (
-    <div
-      className={[styles.root, className].filter(Boolean).join(" ")}
-      style={style}
-      onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={(event) => event.pointerType === "mouse" && setHeld(false)}
-    >
-      <h1 className={styles.headline} data-testid="rotating-headline">
-        {lines.map((line) => {
+    <div className={[styles.root, className].filter(Boolean).join(" ")} style={style}>
+      <h1
+        key={burstRun > 0 ? `burst-${burstRun}` : "idle"}
+        className={styles.headline}
+        data-testid="rotating-headline"
+        data-burst-active={burstRun > 0 ? "true" : undefined}
+        onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
+        onPointerLeave={(event) => event.pointerType === "mouse" && setHeld(false)}
+      >
+        {lines.map((line, i) => {
           const active = line.id === current.id;
           return (
             <span
               key={line.id}
               className={styles.line}
               data-state={active ? "active" : "idle"}
+              data-text={line.text}
+              data-burst={burstRun > 0 && i === 0 ? "true" : undefined}
               aria-hidden={active ? undefined : true}
             >
               {line.text}
@@ -64,19 +119,6 @@ export function RotatingHeadline({ lines, interval = 10_000, className, style }:
           );
         })}
       </h1>
-      {lines.length > 1 ? (
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-pressed={paused}
-          onClick={() => setPaused((p) => !p)}
-          {...analyticsAttrs("interactive_engagement", { component: "reflections", action: paused ? "play" : "pause" })}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
-        >
-          {paused ? "Play reflections" : "Pause reflections"}
-        </button>
-      ) : null}
     </div>
   );
 }

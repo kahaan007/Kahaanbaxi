@@ -7,6 +7,7 @@
 
 /* Every line in one cell: the heading is as tall as the longest line, so swaps never shift the layout. */
 .headline {
+  position: relative;
   margin: 0;
   display: grid;
   max-width: 14em;
@@ -17,7 +18,28 @@
   text-wrap: balance;
 }
 
+/* Soft blurred mesh aura radiating behind the heading during the one-shot burst. */
+.headline[data-burst-active="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -26% -12%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 24% 48%, rgba(41, 151, 255, 0.72), transparent 70%),
+    radial-gradient(closest-side at 48% 36%, rgba(139, 92, 246, 0.68), transparent 70%),
+    radial-gradient(closest-side at 68% 58%, rgba(236, 72, 153, 0.62), transparent 70%),
+    radial-gradient(closest-side at 82% 42%, rgba(255, 138, 80, 0.7), transparent 72%);
+  filter: blur(42px);
+  opacity: 0;
+  transform: scale(0.9);
+  will-change: opacity, transform;
+  animation: burstAura 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 forwards;
+}
+
 .line {
+  position: relative;
   grid-area: 1 / 1;
   align-self: center;
   /* The display gradient, on each line so filters can't break the text clip. */
@@ -28,6 +50,31 @@
   transition:
     opacity var(--duration-reflection-out) var(--ease-out),
     filter var(--duration-reflection-out) var(--ease-out);
+}
+
+/*
+ * One-shot AI-inspired layered radial mesh burst clipped cleanly inside the typography.
+ * Runs once shortly after pageload and fades back to the original silver-white gradient.
+ */
+.line[data-burst="true"]::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  text-align: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(62% 115% at 18% 45%, rgba(41, 151, 255, 0.96), transparent 64%),
+    radial-gradient(58% 110% at 46% 24%, rgba(139, 92, 246, 0.92), transparent 62%),
+    radial-gradient(64% 115% at 72% 72%, rgba(236, 72, 153, 0.9), transparent 64%),
+    radial-gradient(60% 110% at 88% 36%, rgba(255, 138, 80, 0.96), transparent 66%);
+  background-size: 210% 210%;
+  background-position: 8% 72%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  will-change: opacity, transform, background-position;
+  animation: burstText 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 forwards;
 }
 
 .line[data-state="idle"] {
@@ -45,23 +92,60 @@
   transition-delay: var(--delay-reflection-in);
 }
 
-.toggle {
-  margin-top: var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: var(--text-micro);
-  color: var(--color-text-subtle);
-  cursor: pointer;
-  transition: color var(--duration-fast) ease;
+@keyframes burstText {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+    background-position: 8% 72%;
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.01);
+    background-position: 42% 38%;
+  }
+  58% {
+    opacity: 0.92;
+    transform: scale(1);
+    background-position: 84% 52%;
+  }
+  84% {
+    opacity: 0.4;
+    transform: scale(1);
+    background-position: 96% 42%;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+    background-position: 100% 35%;
+  }
 }
 
-.toggle:hover {
-  color: var(--color-text);
+@keyframes burstAura {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  25% {
+    opacity: 0.3;
+    transform: scale(1.04) translate3d(0, -4px, 0);
+  }
+  65% {
+    opacity: 0.2;
+    transform: scale(1.08) translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .headline::before,
+  .line[data-burst="true"]::after {
+    display: none;
+    animation: none;
+  }
+
   .line,
   .line[data-state="idle"],
   .line[data-state="active"] {

@@ -1,0 +1,23 @@
+.footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 var(--space-gutter) var(--space-9);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.name {
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-subtle);
+}
+

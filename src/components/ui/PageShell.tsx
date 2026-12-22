@@ -9,19 +9,23 @@ type Props = {
   showHeader?: boolean;
   /** Path of the current page, to mark its nav link. */
   currentPath?: string;
+  /** Optional custom footer; defaults to the minimal owner-name footer. */
+  footer?: ReactNode;
 };
 
 /** Black page with the warm and cool ambient glows, optional header, and footer. */
-export function PageShell({ children, ownerName, showHeader = false, currentPath }: Props) {
+export function PageShell({ children, ownerName, showHeader = false, currentPath, footer }: Props) {
   return (
     <div className={styles.page}>
       <div aria-hidden="true" className={`${styles.glow} ${styles.glowWarm}`} />
       <div aria-hidden="true" className={`${styles.glow} ${styles.glowCool}`} />
       {showHeader ? <SiteHeader ownerName={ownerName} currentPath={currentPath} /> : null}
       <div className={styles.main}>{children}</div>
-      <footer className={styles.footer}>
-        <span>{ownerName}</span>
-      </footer>
+      {footer ?? (
+        <footer className={styles.footer}>
+          <span>{ownerName}</span>
+        </footer>
+      )}
     </div>
   );
 }

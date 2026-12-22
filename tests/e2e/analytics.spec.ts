@@ -197,11 +197,4 @@ test.describe("analytics with a measurement ID", () => {
     expect(new Set(sections.map((s) => s.section_name)).size).toBe(sections.length);
     expect((sections[0].engaged_seconds as number) >= 2).toBe(true);
   });
-
-  test("the reflections pause button is tracked", async ({ page }) => {
-    await stubGtag(page);
-    await page.goto("/");
-    await page.getByRole("button", { name: "Pause reflections" }).click();
-    expect(await events(page, "interactive_engagement")).toEqual([{ component: "reflections", action: "pause" }]);
-  });
 });
