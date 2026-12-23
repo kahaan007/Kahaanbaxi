@@ -11,7 +11,7 @@
  */
 export type AnalyticsEventMap = {
   /** A link in the site header. */
-  navigation_click: { link_text: string; link_url?: string; nav_location: "header" | "header_brand" };
+  navigation_click: { link_text: string; link_url?: string; nav_location: "header" | "header_brand" | "header_social" };
   /** A call-to-action link or button. */
   cta_click: { button_name: string; cta_location: string; link_url?: string };
   /** A case study chosen from a list (home or /work). */

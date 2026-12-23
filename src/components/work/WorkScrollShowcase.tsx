@@ -63,6 +63,7 @@ export function WorkScrollShowcase({ hero, sectionTitle, items }: Props) {
       heroInner.style.setProperty("--hero-blur", "0px");
       heroInner.style.pointerEvents = "auto";
       deckSticky.style.removeProperty("--deck-progress");
+      deckSticky.style.removeProperty("--deck-visible");
     };
 
     if (prefersReducedMotion()) {
@@ -88,6 +89,9 @@ export function WorkScrollShowcase({ hero, sectionTitle, items }: Props) {
       heroInner.style.setProperty("--hero-progress", heroProgress.toFixed(4));
       heroInner.style.setProperty("--hero-blur", `${heroBlur}px`);
       heroInner.style.pointerEvents = heroProgress >= 0.35 ? "none" : "auto";
+
+      // The donut only appears once the deck has stuck to the top of the viewport.
+      deckSticky.style.setProperty("--deck-visible", scrollY >= deckStart - 1 ? "1" : "0");
 
       // Once the user navigates via button/dot/swipe or expands to list view, don't override index from scroll.
       if (expandedRef.current || syncingScrollRef.current || maxIndex === 0) return;

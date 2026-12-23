@@ -27,8 +27,9 @@
   justify-self: center;
   display: grid;
   place-items: center;
-  opacity: 1;
-  transform: scale(1);
+  /* --deck-visible is 0 until the deck becomes sticky, then 1 (set by WorkScrollShowcase). */
+  opacity: var(--deck-visible, 1);
+  transform: scale(calc(0.72 + 0.28 * var(--deck-visible, 1)));
   transition:
     opacity 0.28s var(--ease-out) 0s,
     transform 0.28s var(--ease-out) 0s;

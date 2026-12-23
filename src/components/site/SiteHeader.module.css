@@ -88,6 +88,25 @@
   color: var(--color-text);
 }
 
+.social {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px; /* the icon lines up with the gutter; the tap area stays 44px */
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social:hover {
+  color: var(--color-text);
+}
+
 .toggle {
   display: none;
 }
@@ -97,6 +116,14 @@
     display: flex;
     justify-content: space-between;
   }
+
+  .brand { order: 1; }
+  .social {
+    order: 2;
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .nav { order: 3; }
 
   .toggle {
     position: relative;
