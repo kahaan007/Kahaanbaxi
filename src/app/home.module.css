@@ -30,7 +30,13 @@
 
 @media (max-width: 720px) {
   .lede {
-    font-size: clamp(11px, 2.85vw, 18px);
+    font-size: var(--text-body);
+    max-width: 34ch;
+  }
+
+  .subRow {
+    display: inline;
+    white-space: normal;
   }
 }
 
