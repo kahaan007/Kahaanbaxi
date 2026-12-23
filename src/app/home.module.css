@@ -16,7 +16,7 @@
 }
 
 .lede {
-  margin-top: clamp(var(--space-7), 4vw, var(--space-12));
+  margin-top: var(--space-3);
   margin-left: auto;
   margin-right: auto;
   max-width: 100%;
@@ -42,16 +42,27 @@
 
 .actions {
   margin-top: var(--space-9);
+  /* Stacked, and as wide as the card deck below so both share the same side margins. */
+  width: 100%;
+  max-width: 580px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3) var(--space-7);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.actions > * {
+  width: 100%;
+}
+
+.primaryCta {
+  padding-left: 19px;
+  padding-right: 19px;
 }
 
 .secondary {
   height: var(--control-height);
-  padding: 0 var(--space-6);
+  padding: 0 19px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-pill);
   color: var(--color-text);

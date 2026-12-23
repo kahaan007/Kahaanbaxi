@@ -8,7 +8,8 @@
  */
 .slot {
   position: relative;
-  z-index: 30; /* above the music player (10) */
+  z-index: 30;
+  /* above the music player (10) */
   height: var(--control-height);
 }
 
@@ -17,7 +18,8 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30; /* above the music player (10) */
+  z-index: 30;
+  /* above the music player (10) */
   height: var(--control-height);
   padding: 0 var(--space-gutter);
   display: grid;
@@ -76,6 +78,24 @@
   align-items: center;
 }
 
+.social {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--duration-fast) ease;
+}
+
+.social:hover {
+  color: var(--color-text);
+}
+
 .list {
   display: flex;
   gap: var(--space-6);
@@ -88,42 +108,23 @@
   color: var(--color-text);
 }
 
-.social {
-  position: relative;
-  z-index: 1;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -12px; /* the icon lines up with the gutter; the tap area stays 44px */
-  color: var(--color-text-muted);
-  transition: color var(--duration-fast) ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.social:hover {
-  color: var(--color-text);
-}
-
 .toggle {
   display: none;
 }
 
 @media (max-width: 720px) {
   .header {
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-1);
   }
 
-  .brand { order: 1; }
-  .social {
-    order: 2;
-    margin-left: auto;
-    margin-right: 0;
+  .nav {
+    justify-self: end;
   }
-  .nav { order: 3; }
+
+  .header[data-open="true"] .social {
+    display: none;
+  }
 
   .toggle {
     position: relative;
@@ -133,7 +134,8 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin-right: -12px; /* the icon lines up with the gutter; the tap area stays 44px */
+    margin-right: -12px;
+    /* the icon lines up with the gutter; the tap area stays 44px */
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
@@ -161,14 +163,20 @@
       top var(--duration-fast) var(--ease-out);
   }
 
-  .bar:first-child { top: 0; }
-  .bar:last-child { top: calc(100% - 1.5px); }
+  .bar:first-child {
+    top: 0;
+  }
+
+  .bar:last-child {
+    top: calc(100% - 1.5px);
+  }
 
   /* The two bars cross into a close mark. */
   .header[data-open="true"] .bar:first-child {
     top: calc(50% - 0.75px);
     transform: rotate(45deg);
   }
+
   .header[data-open="true"] .bar:last-child {
     top: calc(50% - 0.75px);
     transform: rotate(-45deg);
@@ -249,12 +257,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .bar,
   .item,
   .header[data-open="true"] .item {
     transform: none;
     transition: none;
   }
+
   .list,
   .header[data-open="true"] .list {
     transition: none;

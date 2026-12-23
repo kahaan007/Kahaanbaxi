@@ -49,7 +49,11 @@ export default async function HomePage() {
                 <span className={styles.subRow}>and possibilities to design meaningful experiences.</span>
               </Lede>
               <div className={`${styles.actions} ${r[2].className}`} style={r[2].style}>
-                <ButtonLink href="/work" {...analyticsAttrs("cta_click", { button_name: "See the work", cta_location: "home_hero" })}>
+                <ButtonLink
+                  href="/work"
+                  className={styles.primaryCta}
+                  {...analyticsAttrs("cta_click", { button_name: "See the work", cta_location: "home_hero" })}
+                >
                   See the work
                 </ButtonLink>
                 <Link
