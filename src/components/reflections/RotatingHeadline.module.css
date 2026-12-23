@@ -11,7 +11,7 @@
   margin: 0;
   display: grid;
   width: 100%;
-  max-width: 16em;
+  max-width: 100%;
   min-height: calc(2 * var(--leading-display) * 1em);
   font-size: var(--text-display-reflection);
   font-weight: var(--weight-semibold);
@@ -143,6 +143,7 @@
 
 @media (max-width: 560px) {
   .headline {
+    width: 100%;
     max-width: 100%;
     font-size: clamp(35px, 9vw, 42px);
   }
