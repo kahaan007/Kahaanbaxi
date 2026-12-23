@@ -10,8 +10,10 @@
   position: relative;
   margin: 0;
   display: grid;
-  max-width: 14em;
-  font-size: var(--text-display-reflection);
+  width: 100%;
+  max-width: 17em;
+  min-height: calc(2 * var(--leading-display) * 1em);
+  font-size: clamp(28px, 4.8vw, 68px);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
@@ -136,6 +138,13 @@
   100% {
     opacity: 0;
     transform: scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .headline {
+    max-width: 100%;
+    font-size: clamp(20px, 5.2vw, 28px);
   }
 }
 

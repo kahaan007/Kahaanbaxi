@@ -45,7 +45,8 @@ export default async function HomePage() {
             <section className={styles.hero} aria-label="Introduction">
               <RotatingHeadline lines={lines} className={r[0].className} style={r[0].style} />
               <Lede className={`${styles.lede} ${r[1].className}`} style={r[1].style}>
-                Wearing many hats, shifting between people, processes and possibilities to design meaningful experiences.
+                <span className={styles.subRow}>Wearing many hats, shifting between people, processes</span>
+                <span className={styles.subRow}>and possibilities to design meaningful experiences.</span>
               </Lede>
               <div className={`${styles.actions} ${r[2].className}`} style={r[2].style}>
                 <ButtonLink href="/work" {...analyticsAttrs("cta_click", { button_name: "See the work", cta_location: "home_hero" })}>

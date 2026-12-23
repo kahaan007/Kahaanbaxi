@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HeroIceParticles } from "@/components/reflections/HeroIceParticles";
 import { ProjectDeck, type DeckCard } from "./ProjectDeck";
 import styles from "./WorkScrollShowcase.module.css";
 
@@ -189,6 +190,7 @@ export function WorkScrollShowcase({ hero, sectionTitle, items }: Props) {
         className={styles.heroWrap}
         data-analytics-section="home_introduction"
       >
+        <HeroIceParticles className={styles.iceCanvas} />
         <div ref={heroInnerRef} className={styles.heroInner}>
           {hero}
         </div>

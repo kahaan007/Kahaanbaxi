@@ -19,6 +19,19 @@
   margin-top: clamp(var(--space-7), 4vw, var(--space-12));
   margin-left: auto;
   margin-right: auto;
+  max-width: 100%;
+  text-align: center;
+}
+
+.subRow {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .lede {
+    font-size: clamp(11px, 2.85vw, 18px);
+  }
 }
 
 .actions {
@@ -31,7 +44,25 @@
 }
 
 .secondary {
+  height: var(--control-height);
+  padding: 0 var(--space-6);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
   font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
+}
+
+.secondary:hover {
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 @media (max-width: 720px) {
